@@ -25,6 +25,7 @@ App.atualizarRelogio = () => {
   $("#tempo").classList.toggle("estourou", t > TOTAL);
   $("#previsto").textContent = t >= TOTAL
     ? (t > TOTAL ? `Tempo excedido em ${mmss(t - TOTAL)}` : "Tempo encerrado")
+    : !t ? `Cronômetro parado. Primeiro bloco: ${titulo}`
     : `Previsto agora: ${titulo}, restam ${mmss(p.inicio + p.duracao - t)}`;
   $("#barra i").style.width = fracao * 100 + "%";
   $("#barra").setAttribute("aria-valuenow", Math.round(fracao * 100));

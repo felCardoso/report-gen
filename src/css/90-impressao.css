@@ -4,7 +4,7 @@
   @page{margin:14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{display:block;font-size:11pt}
-  .roteiro,.topo,.rodape .passos,.privado,.alternar,.linha-add,.acoes,textarea,dialog,#recado,button.link,.vista-cartoes,.so-tela{display:none!important}
+  .atalhos,.roteiro,.topo,.rodape .passos,.privado,.alternar,.linha-add,.acoes,textarea,dialog,#recado,button.link,.vista-cartoes,.so-tela{display:none!important}
   .palco{min-height:0;display:block}
   main{padding:0;max-width:none}
   .secao{display:block!important;margin-bottom:1.5rem}

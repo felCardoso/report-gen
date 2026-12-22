@@ -8,8 +8,16 @@
   #menu button{flex:0 0 auto;grid-template-columns:auto auto;grid-template-rows:5px auto;gap:0 .4rem;padding:0 .6rem}
   #menu .trilho{grid-column:1/-1;margin:0}
   #menu .trilho i{height:100%!important;width:var(--feito,0%)}
-  .topo{position:static;padding:.75rem 1rem}
-  main,.rodape{padding:1.25rem 1rem}
+  .topo{position:static;padding:.6rem 1rem;gap:.5rem}
+  .relogio{width:100%}
+  .relogio #btn-iniciar{margin-left:auto}
+  .modos{width:100%;flex-wrap:nowrap}
+  .modos .botao{flex:1;padding:.35rem .4rem;font-size:.9rem}
+  .rodape{display:contents}
+  .passos{position:sticky;bottom:0;z-index:20;justify-content:space-between;background:var(--superficie);border-top:1px solid var(--linha);padding:.6rem 1rem}
+  .notas-rodape{padding:1rem}
+  .atalhos{display:none}
+  main{padding:1.25rem 1rem}
   .aviso{padding:.4rem 1rem}
   h1{font-size:1.9rem}
   .empilha thead{display:none}

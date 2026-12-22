@@ -52,13 +52,18 @@ button:disabled{opacity:.45;cursor:default}
 .botao{background:var(--superficie);color:var(--texto);border:1px solid var(--linha);border-radius:6px;padding:.4rem .85rem;font-weight:550;min-height:40px}
 .botao:hover:not(:disabled){border-color:var(--destaque)}
 .botao.primario,.botao[aria-pressed="true"]{background:var(--acento);border-color:var(--acento);color:var(--acento-texto)}
-.link{background:none;border:0;padding:0;color:var(--acento);text-decoration:underline;font-weight:600}
+.link{background:none;border:0;padding:0;text-align:left;color:var(--acento);text-decoration:underline;font-weight:600}
 textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--superficie);border:1px solid var(--linha);border-radius:6px;padding:.6rem .75rem}
 textarea{min-height:5.5rem;resize:vertical}
 label{display:block;font-weight:600;margin:1rem 0 .3rem}
 .termo{border-bottom:2px dotted var(--destaque);cursor:help;position:relative}
 .termo>span{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:min(280px,70vw);background:var(--slate);color:var(--slate-texto);padding:.5rem .7rem;border-radius:6px;font-size:.85rem;font-weight:400;line-height:1.4;z-index:30;display:none}
 .termo:hover>span,.termo:focus>span{display:block}
+::selection{background:var(--verde-claro);color:#0B2410}
+:root{accent-color:var(--destaque);scrollbar-color:var(--suave) transparent}
+textarea,input{caret-color:var(--destaque)}
+a,.link{text-underline-offset:.2em}
+kbd{font:600 .9em var(--fonte-texto);border:1px solid var(--linha);border-radius:4px;padding:0 .35em;background:var(--superficie)}
 
 /* Menu lateral: régua de tempo. A altura de cada item é proporcional aos minutos. */
 .roteiro{background:var(--slate);color:var(--slate-texto);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.25rem 0 1rem;overflow:auto}
@@ -74,12 +79,12 @@ label{display:block;font-weight:600;margin:1rem 0 .3rem}
 #menu button.previsto-agora .nome{color:var(--verde-claro)}
 
 .palco{display:flex;flex-direction:column;min-height:100vh;min-width:0}
-.topo{position:sticky;top:0;z-index:20;background:var(--superficie);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;padding:.7rem 2rem}
+.topo{position:sticky;top:0;z-index:20;background:var(--superficie);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding:.7rem 2rem}
 .relogio{display:flex;align-items:center;gap:.6rem}
 #tempo{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;min-width:3.6ch}
 #tempo.estourou{color:var(--critico)}
 #total{color:var(--suave);font-size:.9rem;white-space:nowrap}
-.previsto{flex:1;min-width:220px;font-size:.9rem}
+.previsto{flex:1;min-width:180px;font-size:.9rem}
 .previsto-texto{display:flex;justify-content:space-between;gap:.75rem;margin-bottom:.3rem}
 .barra{height:8px;border-radius:4px;background:var(--neutro-fundo);overflow:hidden}
 .barra i{display:block;height:100%;width:0;background:var(--destaque)}
@@ -93,7 +98,8 @@ main{flex:1;width:100%;max-width:1080px;padding:2rem}
 
 .rodape{border-top:1px solid var(--linha);padding:1rem 2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
 .passos{display:flex;align-items:center;gap:.75rem}
-.fontes{font-size:.8rem;color:var(--suave);max-width:60ch}
+.notas-rodape{font-size:.8rem;color:var(--suave);max-width:60ch}
+.atalhos{margin:0 0 .35rem}
 
 #recado{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--slate);color:var(--slate-texto);padding:.6rem 1rem;border-radius:6px;z-index:50}
 #recado:empty{display:none}
@@ -110,11 +116,11 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .status.andamento,.status.nao_iniciado{background:var(--neutro-fundo);color:var(--neutro)}
 
 .alternar{display:flex;gap:.4rem;margin-bottom:1rem}
-.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.9rem;margin-bottom:1.25rem}
-.indicador{text-align:left;color:inherit;background:var(--superficie);border:1px solid var(--linha);border-top:5px solid var(--cor);border-radius:4px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
-.indicador.ok{--cor:var(--destaque)}.indicador.atencao{--cor:#E09B00}.indicador.critico{--cor:#D0342C}
-.indicador:hover{border-color:var(--destaque);border-top-color:var(--cor)}
-.indicador strong{font-family:var(--fonte-titulo);font-size:2.4rem;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:.9rem;margin-bottom:1.25rem}
+.indicador{text-align:left;color:inherit;background:var(--superficie);border:2px solid var(--linha);border-radius:8px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.indicador.atencao{border-color:#E09B00}.indicador.critico{border-color:#D0342C;background:color-mix(in srgb,var(--critico-fundo) 45%,var(--superficie))}
+.indicador:hover{border-color:var(--destaque)}
+.indicador strong{font-family:var(--fonte-titulo);white-space:nowrap;font-size:2rem;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
 .indicador small{color:var(--suave)}
 
 .decisao{background:var(--superficie);border:1px solid var(--linha);border-radius:10px;padding:1.4rem;margin-bottom:1.25rem}
@@ -122,7 +128,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:now
 .decisao dt{font-weight:700;margin-top:.8rem}
 .decisao dd{margin:0;max-width:70ch}
 .decisao ol{margin:.2rem 0;padding-left:1.3rem}
-.recomendacao{border-left:5px solid var(--destaque);padding:.1rem 0 .1rem .9rem;margin-top:1rem}
+.recomendacao{background:var(--ok-fundo);border-radius:6px;padding:.7rem .9rem;margin-top:1rem;max-width:70ch}
 .escolhas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
 
 .perguntas li{margin-bottom:.5rem;font-size:1.1rem;max-width:65ch}
@@ -155,8 +161,16 @@ dialog::backdrop{background:rgb(15 20 25/.6)}
   #menu button{flex:0 0 auto;grid-template-columns:auto auto;grid-template-rows:5px auto;gap:0 .4rem;padding:0 .6rem}
   #menu .trilho{grid-column:1/-1;margin:0}
   #menu .trilho i{height:100%!important;width:var(--feito,0%)}
-  .topo{position:static;padding:.75rem 1rem}
-  main,.rodape{padding:1.25rem 1rem}
+  .topo{position:static;padding:.6rem 1rem;gap:.5rem}
+  .relogio{width:100%}
+  .relogio #btn-iniciar{margin-left:auto}
+  .modos{width:100%;flex-wrap:nowrap}
+  .modos .botao{flex:1;padding:.35rem .4rem;font-size:.9rem}
+  .rodape{display:contents}
+  .passos{position:sticky;bottom:0;z-index:20;justify-content:space-between;background:var(--superficie);border-top:1px solid var(--linha);padding:.6rem 1rem}
+  .notas-rodape{padding:1rem}
+  .atalhos{display:none}
+  main{padding:1.25rem 1rem}
   .aviso{padding:.4rem 1rem}
   h1{font-size:1.9rem}
   .empilha thead{display:none}
@@ -173,7 +187,7 @@ dialog::backdrop{background:rgb(15 20 25/.6)}
   @page{margin:14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{display:block;font-size:11pt}
-  .roteiro,.topo,.rodape .passos,.privado,.alternar,.linha-add,.acoes,textarea,dialog,#recado,button.link,.vista-cartoes,.so-tela{display:none!important}
+  .atalhos,.roteiro,.topo,.rodape .passos,.privado,.alternar,.linha-add,.acoes,textarea,dialog,#recado,button.link,.vista-cartoes,.so-tela{display:none!important}
   .palco{min-height:0;display:block}
   main{padding:0;max-width:none}
   .secao{display:block!important;margin-bottom:1.5rem}
@@ -208,9 +222,9 @@ dialog::backdrop{background:rgb(15 20 25/.6)}
       <div class="barra" role="progressbar" aria-label="Tempo do bloco previsto" aria-valuemin="0" aria-valuemax="100" id="barra"><i></i></div>
     </div>
     <div class="modos">
-      <button type="button" id="btn-apresentar" class="botao" aria-pressed="false" title="Atalho: P">Modo apresentação</button>
+      <button type="button" id="btn-apresentar" class="botao" aria-pressed="false" title="Modo apresentação. Atalho: P">Apresentar</button>
       <button type="button" id="btn-tema" class="botao">Tema</button>
-      <button type="button" id="btn-imprimir" class="botao">Imprimir / PDF</button>
+      <button type="button" id="btn-imprimir" class="botao">PDF</button>
     </div>
   </header>
 
@@ -223,14 +237,15 @@ dialog::backdrop{background:rgb(15 20 25/.6)}
       <span id="posicao"></span>
       <button type="button" id="btn-proximo" class="botao primario">Próximo</button>
     </div>
-    <div class="fontes" id="fontes"></div>
+    <div class="notas-rodape"><p class="atalhos">Atalhos: <kbd>←</kbd> <kbd>→</kbd> mudam de seção, <kbd>P</kbd> apresentação, <kbd>Esc</kbd> fecha o detalhe.</p>
+    <div class="fontes" id="fontes"></div></div>
   </footer>
 </div>
 
 <dialog id="detalhe" aria-labelledby="detalhe-titulo"></dialog>
 <div id="recado" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="DATA">{"reuniao": {"id": "1a1-exemplo", "titulo": "1:1 de liderança", "data": "2027-01-12", "hora_inicio": "14:00", "participantes": {"lider": "Nome do líder", "superior": "Nome do líder do líder"}, "exemplo": true}, "blocos": [{"tipo": "abertura", "titulo": "Abertura", "minutos": 2, "texto": "Objetivo: **decidir o que está parado** e alinhar as prioridades do mês.\n", "id": "abertura"}, {"tipo": "checkin", "titulo": "Check-in", "minutos": 5, "perguntas": ["Como você está neste mês?", "O que mais consome a sua energia agora?", "Onde você precisa de apoio?"], "id": "checkin"}, {"tipo": "indicadores", "titulo": "Indicadores chave", "minutos": 12, "texto": "O prazo médio está em **6,8 dias** para uma meta de 5 dias.\nOs números vêm do [contrato de gestão|Acordo que define as metas da área e como medir cada uma.].\n", "id": "indicadores"}, {"tipo": "deliberacoes", "titulo": "Deliberações", "minutos": 15, "decisoes": [{"id": "dec01", "titulo": "Priorizar a redução do prazo de atendimento", "contexto": "O prazo médio está em 6,8 dias. A meta é 5 dias.", "por_que_agora": "O indicador está **crítico** e pesa na avaliação do ciclo.", "opcoes": ["Manter o plano atual e acompanhar por mais um mês.", "Realocar uma pessoa para a fila crítica por 60 dias.", "Contratar apoio temporário."], "recomendacao": "Realocar uma pessoa por 60 dias e rever o resultado no próximo ciclo."}, {"id": "dec02", "titulo": "Revisar a meta de execução do orçamento", "contexto": "A execução está em 81% contra 95% previstos.", "por_que_agora": "A janela de revisão do contrato fecha neste trimestre.", "opcoes": ["Manter a meta.", "Propor nova meta com justificativa formal."], "recomendacao": "Manter a meta e apresentar um plano de recuperação."}], "id": "deliberacoes"}, {"tipo": "atualizacoes", "titulo": "Atualizações rápidas", "minutos": 4, "itens": [{"tema": "Projeto de automação", "onde_estamos": "Piloto em andamento com uma equipe.", "proximo_passo": "Avaliar o resultado em duas semanas."}, {"tema": "Vaga em aberto", "onde_estamos": "Entrevistas em andamento.", "proximo_passo": "Escolher a pessoa finalista."}, {"tema": "Satisfação", "onde_estamos": "Resultado de 82% no período.", "proximo_passo": "Ler os comentários e definir duas ações."}], "id": "atualizacoes"}, {"tipo": "ceo", "titulo": "Lista para o CEO", "minutos": 2, "texto": "Entram aqui os itens fixos e as decisões marcadas como **Levar ao CEO**.", "itens": ["Risco de não cumprir a meta de prazo no ciclo."], "id": "ceo"}, {"tipo": "pdi", "titulo": "PDI e feedback", "minutos": 4, "acoes": [{"acao": "Conduzir a apresentação trimestral", "competencia": "Comunicação executiva", "prazo": "mar/2027", "status": "andamento"}, {"acao": "Delegar a rotina de indicadores", "competencia": "Desenvolvimento do time", "prazo": "fev/2027", "status": "atencao"}, {"acao": "Concluir o curso de gestão de projetos", "competencia": "Gestão", "prazo": "dez/2026", "status": "concluido"}], "perguntas": ["O que devo fazer mais, menos ou diferente?", "Qual competência vai pesar mais no próximo ciclo?", "Que oportunidade de exposição você vê para os próximos seis meses?"], "rascunho": "Objetivo de desenvolvimento:\nCompetência foco:\nAções (o quê, até quando):\nApoio necessário:\nComo medir o avanço:\n", "id": "pdi"}, {"tipo": "fechamento", "titulo": "Fechamento", "minutos": 1, "texto": "Revise o email, copie e baixe o registro da reunião.", "id": "fechamento"}], "indicadores": [{"id": "ind01", "nome": "Entregas no prazo", "unidade": "%", "meta": 90, "realizado": 92, "anterior": 88, "sentido": "maior", "status": "ok", "referencia": "dez/2026", "fonte": "Sistema de projetos (exemplo)", "analise": "Meta cumprida no período.", "texto": {"meta": "90%", "realizado": "92%", "anterior": "88%"}, "historico": [{"periodo": "ago/2026", "valor": 84, "texto": "84%"}, {"periodo": "set/2026", "valor": 86, "texto": "86%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 88, "texto": "88%"}, {"periodo": "dez/2026", "valor": 92, "texto": "92%"}]}, {"id": "ind02", "nome": "Prazo médio de atendimento", "unidade": "dias", "meta": 5, "realizado": 6.8, "anterior": 6.1, "sentido": "menor", "status": "critico", "referencia": "dez/2026", "fonte": "Sistema de chamados (exemplo)", "analise": "A fila crítica cresceu.", "texto": {"meta": "5 dias", "realizado": "6,8 dias", "anterior": "6,1 dias"}, "historico": [{"periodo": "ago/2026", "valor": 5.4, "texto": "5,4 dias"}, {"periodo": "set/2026", "valor": 5.6, "texto": "5,6 dias"}, {"periodo": "out/2026", "valor": 5.9, "texto": "5,9 dias"}, {"periodo": "nov/2026", "valor": 6.1, "texto": "6,1 dias"}, {"periodo": "dez/2026", "valor": 6.8, "texto": "6,8 dias"}]}, {"id": "ind03", "nome": "Satisfação do cliente interno", "unidade": "%", "meta": 85, "realizado": 82, "anterior": 84, "sentido": "maior", "status": "atencao", "referencia": "4º tri/2026", "fonte": "Pesquisa interna (exemplo)", "analise": "Queda leve em relação ao período anterior.", "texto": {"meta": "85%", "realizado": "82%", "anterior": "84%"}, "historico": [{"periodo": "ago/2026", "valor": 86, "texto": "86%"}, {"periodo": "set/2026", "valor": 85, "texto": "85%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 84, "texto": "84%"}, {"periodo": "dez/2026", "valor": 82, "texto": "82%"}]}, {"id": "ind04", "nome": "Execução do orçamento", "unidade": "%", "meta": 95, "realizado": 81, "anterior": 74, "sentido": "maior", "status": "critico", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Duas compras foram adiadas.", "texto": {"meta": "95%", "realizado": "81%", "anterior": "74%"}, "historico": [{"periodo": "ago/2026", "valor": 40, "texto": "40%"}, {"periodo": "set/2026", "valor": 52, "texto": "52%"}, {"periodo": "out/2026", "valor": 63, "texto": "63%"}, {"periodo": "nov/2026", "valor": 74, "texto": "74%"}, {"periodo": "dez/2026", "valor": 81, "texto": "81%"}]}, {"id": "ind05", "nome": "Custo por atendimento", "unidade": "R$", "meta": 42, "realizado": 39.5, "anterior": 41.2, "sentido": "menor", "status": "ok", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Redução com a automação.", "texto": {"meta": "R$ 42,00", "realizado": "R$ 39,50", "anterior": "R$ 41,20"}, "historico": [{"periodo": "ago/2026", "valor": 44, "texto": "R$ 44,00"}, {"periodo": "set/2026", "valor": 43.1, "texto": "R$ 43,10"}, {"periodo": "out/2026", "valor": 42, "texto": "R$ 42,00"}, {"periodo": "nov/2026", "valor": 41.2, "texto": "R$ 41,20"}, {"periodo": "dez/2026", "valor": 39.5, "texto": "R$ 39,50"}]}], "gerado_em": "22/12/2026 18:49"}</script>
+<script type="application/json" id="DATA">{"reuniao": {"id": "1a1-exemplo", "titulo": "1:1 de liderança", "data": "2027-01-12", "hora_inicio": "14:00", "participantes": {"lider": "Nome do líder", "superior": "Nome do líder do líder"}, "exemplo": true}, "blocos": [{"tipo": "abertura", "titulo": "Abertura", "minutos": 2, "texto": "Objetivo: **decidir o que está parado** e alinhar as prioridades do mês.\n", "id": "abertura"}, {"tipo": "checkin", "titulo": "Check-in", "minutos": 5, "perguntas": ["Como você está neste mês?", "O que mais consome a sua energia agora?", "Onde você precisa de apoio?"], "id": "checkin"}, {"tipo": "indicadores", "titulo": "Indicadores chave", "minutos": 12, "texto": "O prazo médio está em **6,8 dias** para uma meta de 5 dias.\nOs números vêm do [contrato de gestão|Acordo que define as metas da área e como medir cada uma.].\n", "id": "indicadores"}, {"tipo": "deliberacoes", "titulo": "Deliberações", "minutos": 15, "decisoes": [{"id": "dec01", "titulo": "Priorizar a redução do prazo de atendimento", "contexto": "O prazo médio está em 6,8 dias. A meta é 5 dias.", "por_que_agora": "O indicador está **crítico** e pesa na avaliação do ciclo.", "opcoes": ["Manter o plano atual e acompanhar por mais um mês.", "Realocar uma pessoa para a fila crítica por 60 dias.", "Contratar apoio temporário."], "recomendacao": "Realocar uma pessoa por 60 dias e rever o resultado no próximo ciclo."}, {"id": "dec02", "titulo": "Revisar a meta de execução do orçamento", "contexto": "A execução está em 81% contra 95% previstos.", "por_que_agora": "A janela de revisão do contrato fecha neste trimestre.", "opcoes": ["Manter a meta.", "Propor nova meta com justificativa formal."], "recomendacao": "Manter a meta e apresentar um plano de recuperação."}], "id": "deliberacoes"}, {"tipo": "atualizacoes", "titulo": "Atualizações rápidas", "minutos": 4, "itens": [{"tema": "Projeto de automação", "onde_estamos": "Piloto em andamento com uma equipe.", "proximo_passo": "Avaliar o resultado em duas semanas."}, {"tema": "Vaga em aberto", "onde_estamos": "Entrevistas em andamento.", "proximo_passo": "Escolher a pessoa finalista."}, {"tema": "Satisfação", "onde_estamos": "Resultado de 82% no período.", "proximo_passo": "Ler os comentários e definir duas ações."}], "id": "atualizacoes"}, {"tipo": "ceo", "titulo": "Lista para o CEO", "minutos": 2, "texto": "Entram aqui os itens fixos e as decisões marcadas como **Levar ao CEO**.", "itens": ["Risco de não cumprir a meta de prazo no ciclo."], "id": "ceo"}, {"tipo": "pdi", "titulo": "PDI e feedback", "minutos": 4, "acoes": [{"acao": "Conduzir a apresentação trimestral", "competencia": "Comunicação executiva", "prazo": "mar/2027", "status": "andamento"}, {"acao": "Delegar a rotina de indicadores", "competencia": "Desenvolvimento do time", "prazo": "fev/2027", "status": "atencao"}, {"acao": "Concluir o curso de gestão de projetos", "competencia": "Gestão", "prazo": "dez/2026", "status": "concluido"}], "perguntas": ["O que devo fazer mais, menos ou diferente?", "Qual competência vai pesar mais no próximo ciclo?", "Que oportunidade de exposição você vê para os próximos seis meses?"], "rascunho": "Objetivo de desenvolvimento:\nCompetência foco:\nAções (o quê, até quando):\nApoio necessário:\nComo medir o avanço:\n", "id": "pdi"}, {"tipo": "fechamento", "titulo": "Fechamento", "minutos": 1, "texto": "Revise o email, copie e baixe o registro da reunião.", "id": "fechamento"}], "indicadores": [{"id": "ind01", "nome": "Entregas no prazo", "unidade": "%", "meta": 90, "realizado": 92, "anterior": 88, "sentido": "maior", "status": "ok", "referencia": "dez/2026", "fonte": "Sistema de projetos (exemplo)", "analise": "Meta cumprida no período.", "texto": {"meta": "90%", "realizado": "92%", "anterior": "88%"}, "historico": [{"periodo": "ago/2026", "valor": 84, "texto": "84%"}, {"periodo": "set/2026", "valor": 86, "texto": "86%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 88, "texto": "88%"}, {"periodo": "dez/2026", "valor": 92, "texto": "92%"}]}, {"id": "ind02", "nome": "Prazo médio de atendimento", "unidade": "dias", "meta": 5, "realizado": 6.8, "anterior": 6.1, "sentido": "menor", "status": "critico", "referencia": "dez/2026", "fonte": "Sistema de chamados (exemplo)", "analise": "A fila crítica cresceu.", "texto": {"meta": "5 dias", "realizado": "6,8 dias", "anterior": "6,1 dias"}, "historico": [{"periodo": "ago/2026", "valor": 5.4, "texto": "5,4 dias"}, {"periodo": "set/2026", "valor": 5.6, "texto": "5,6 dias"}, {"periodo": "out/2026", "valor": 5.9, "texto": "5,9 dias"}, {"periodo": "nov/2026", "valor": 6.1, "texto": "6,1 dias"}, {"periodo": "dez/2026", "valor": 6.8, "texto": "6,8 dias"}]}, {"id": "ind03", "nome": "Satisfação do cliente interno", "unidade": "%", "meta": 85, "realizado": 82, "anterior": 84, "sentido": "maior", "status": "atencao", "referencia": "4º tri/2026", "fonte": "Pesquisa interna (exemplo)", "analise": "Queda leve em relação ao período anterior.", "texto": {"meta": "85%", "realizado": "82%", "anterior": "84%"}, "historico": [{"periodo": "ago/2026", "valor": 86, "texto": "86%"}, {"periodo": "set/2026", "valor": 85, "texto": "85%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 84, "texto": "84%"}, {"periodo": "dez/2026", "valor": 82, "texto": "82%"}]}, {"id": "ind04", "nome": "Execução do orçamento", "unidade": "%", "meta": 95, "realizado": 81, "anterior": 74, "sentido": "maior", "status": "critico", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Duas compras foram adiadas.", "texto": {"meta": "95%", "realizado": "81%", "anterior": "74%"}, "historico": [{"periodo": "ago/2026", "valor": 40, "texto": "40%"}, {"periodo": "set/2026", "valor": 52, "texto": "52%"}, {"periodo": "out/2026", "valor": 63, "texto": "63%"}, {"periodo": "nov/2026", "valor": 74, "texto": "74%"}, {"periodo": "dez/2026", "valor": 81, "texto": "81%"}]}, {"id": "ind05", "nome": "Custo por atendimento", "unidade": "R$", "meta": 42, "realizado": 39.5, "anterior": 41.2, "sentido": "menor", "status": "ok", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Redução com a automação.", "texto": {"meta": "R$ 42,00", "realizado": "R$ 39,50", "anterior": "R$ 41,20"}, "historico": [{"periodo": "ago/2026", "valor": 44, "texto": "R$ 44,00"}, {"periodo": "set/2026", "valor": 43.1, "texto": "R$ 43,10"}, {"periodo": "out/2026", "valor": 42, "texto": "R$ 42,00"}, {"periodo": "nov/2026", "valor": 41.2, "texto": "R$ 41,20"}, {"periodo": "dez/2026", "valor": 39.5, "texto": "R$ 39,50"}]}], "gerado_em": "22/12/2026 18:55"}</script>
 <script>
 "use strict";
 /* Base: dados, estado salvo no navegador e funções de texto. */
@@ -511,6 +526,7 @@ App.atualizarRelogio = () => {
   $("#tempo").classList.toggle("estourou", t > TOTAL);
   $("#previsto").textContent = t >= TOTAL
     ? (t > TOTAL ? `Tempo excedido em ${mmss(t - TOTAL)}` : "Tempo encerrado")
+    : !t ? `Cronômetro parado. Primeiro bloco: ${titulo}`
     : `Previsto agora: ${titulo}, restam ${mmss(p.inicio + p.duracao - t)}`;
   $("#barra i").style.width = fracao * 100 + "%";
   $("#barra").setAttribute("aria-valuenow", Math.round(fracao * 100));
