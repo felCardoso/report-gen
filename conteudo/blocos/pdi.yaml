@@ -1,6 +1,5 @@
 tipo: pdi
 titulo: PDI e feedback
-minutos: 4
 # status: concluido | andamento | atencao | nao_iniciado
 acoes:
   - acao: Conduzir a apresentação trimestral

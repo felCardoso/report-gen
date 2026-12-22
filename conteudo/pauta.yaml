@@ -1,0 +1,10 @@
+# Ordem e minutos da reunião. Cada nome é um arquivo em conteudo/blocos/.
+# Mude a ordem das linhas para mudar a pauta. Um bloco fora desta lista fica oculto.
+- abertura: 2
+- checkin: 5
+- indicadores: 12
+- deliberacoes: 15
+- atualizacoes: 4
+- ceo: 2
+- pdi: 4
+- fechamento: 1

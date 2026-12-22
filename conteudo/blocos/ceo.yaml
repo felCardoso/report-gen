@@ -1,6 +1,5 @@
 tipo: ceo
 titulo: Lista para o CEO
-minutos: 2
 texto: Entram aqui os itens fixos e as decisões marcadas como **Levar ao CEO**.
 itens:
   - Risco de não cumprir a meta de prazo no ciclo.

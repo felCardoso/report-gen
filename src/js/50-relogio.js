@@ -1,36 +1,42 @@
-/* Cronômetro. Guarda o instante de início, então continua certo após recarregar. */
+/* Cronômetro por bloco: o tempo conta no bloco que está na tela.
+   Guarda o instante de início, então continua certo após recarregar. */
 const TOTAL = DATA.blocos.reduce((s, b) => s + b.minutos * 60, 0);
-const decorrido = () => Math.floor((estado.relogio.acumulado + (estado.relogio.desde ? Date.now() - estado.relogio.desde : 0)) / 1000);
 const mmss = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+if (!estado.relogio.blocos) estado.relogio = { blocos: {}, ativo: null, desde: null };
 
-/* Bloco que o plano prevê para o tempo decorrido. */
-function previsto(t) {
-  let inicio = 0;
-  for (let i = 0; i < DATA.blocos.length; i++) {
-    const duracao = DATA.blocos[i].minutos * 60;
-    if (t < inicio + duracao) return { i, inicio, duracao };
-    inicio += duracao;
+const gasto = id => {
+  const r = estado.relogio;
+  return (r.blocos[id] || 0) + (r.desde && r.ativo === id ? Date.now() - r.desde : 0);
+};
+const decorrido = () => Math.floor(DATA.blocos.reduce((s, b) => s + gasto(b.id), 0) / 1000);
+
+/* Fecha a contagem do bloco ativo e passa a contar no bloco informado. */
+App.contarEm = id => {
+  const r = estado.relogio;
+  if (r.ativo === id) return;
+  if (r.desde) {
+    r.blocos[r.ativo] = gasto(r.ativo);
+    r.desde = Date.now();
   }
-  const i = DATA.blocos.length - 1;
-  const duracao = DATA.blocos[i].minutos * 60;
-  return { i, inicio: TOTAL - duracao, duracao };
-}
+  r.ativo = id;
+  salvar();
+};
 
 App.atualizarRelogio = () => {
   const t = decorrido();
-  const p = previsto(t);
-  const fracao = Math.min(1, (t - p.inicio) / p.duracao);
-  const titulo = DATA.blocos[p.i].titulo;
+  const bloco = DATA.blocos[App.atual];
+  const usado = Math.floor(gasto(bloco.id) / 1000);
+  const plano = bloco.minutos * 60;
+  const fracao = Math.min(1, usado / plano);
   $("#tempo").textContent = mmss(t);
   $("#tempo").classList.toggle("estourou", t > TOTAL);
-  $("#previsto").textContent = t >= TOTAL
-    ? (t > TOTAL ? `Tempo excedido em ${mmss(t - TOTAL)}` : "Tempo encerrado")
-    : !t ? `Cronômetro parado. Primeiro bloco: ${titulo}`
-    : `Previsto agora: ${titulo}, restam ${mmss(p.inicio + p.duracao - t)}`;
+  $("#previsto").textContent = `${bloco.titulo}: ${mmss(usado)} de ${mmss(plano)}`
+    + (usado > plano ? `, passou ${mmss(usado - plano)}` : "");
+  $("#previsto").classList.toggle("estourou", usado > plano);
   $("#barra i").style.width = fracao * 100 + "%";
+  $("#barra").classList.toggle("estourou", usado > plano);
   $("#barra").setAttribute("aria-valuenow", Math.round(fracao * 100));
-  $("#btn-ir").hidden = !t || p.i === App.atual;
-  $("#btn-ir").dataset.ir = p.i;
+
   const acao = estado.relogio.desde ? "Pausar" : t ? "Continuar" : "Iniciar";
   const iniciar = $("#btn-iniciar");
   if (iniciar.getAttribute("aria-label") !== acao) {
@@ -39,27 +45,27 @@ App.atualizarRelogio = () => {
     iniciar.innerHTML = icone(acao === "Pausar" ? "pause" : "play");
   }
 
-  let inicio = 0;
   $$("#menu button").forEach((botao, i) => {
-    const duracao = DATA.blocos[i].minutos * 60;
-    const feito = Math.max(0, Math.min(1, (t - inicio) / duracao)) * 100 + "%";
+    const b = DATA.blocos[i];
+    const s = Math.floor(gasto(b.id) / 1000);
+    const feito = Math.min(1, s / (b.minutos * 60)) * 100 + "%";
     $(".trilho i", botao).style.height = feito;
     botao.style.setProperty("--feito", feito);
-    botao.classList.toggle("previsto-agora", t > 0 && i === p.i);
-    inicio += duracao;
+    $(".min", botao).textContent = s ? `${mmss(s)} / ${b.minutos}` : `${b.minutos} min`;
+    botao.classList.toggle("estourou", s > b.minutos * 60);
   });
 };
 
 App.alternarRelogio = () => {
   const r = estado.relogio;
-  if (r.desde) { r.acumulado += Date.now() - r.desde; r.desde = null; }
+  if (r.desde) { r.blocos[r.ativo] = gasto(r.ativo); r.desde = null; }
   else r.desde = Date.now();
   salvar();
   App.atualizarRelogio();
 };
 App.zerarRelogio = () => {
-  if (decorrido() && !confirm("Zerar o cronômetro?")) return;
-  estado.relogio = { acumulado: 0, desde: null };
+  if (decorrido() && !confirm("Zerar o cronômetro de todos os blocos?")) return;
+  estado.relogio = { blocos: {}, ativo: DATA.blocos[App.atual].id, desde: null };
   salvar();
   App.atualizarRelogio();
 };

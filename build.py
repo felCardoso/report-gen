@@ -184,15 +184,40 @@ def ler_yaml(caminho):
     return dados
 
 
+def ler_pauta():
+    """conteudo/pauta.yaml: lista de 'nome: minutos', na ordem da reunião."""
+    try:
+        linhas = yaml.safe_load((RAIZ / "conteudo" / "pauta.yaml").read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError) as e:
+        raise Erro(f"pauta.yaml: não foi possível ler.\n{e}")
+    if not isinstance(linhas, list) or not linhas:
+        raise Erro("pauta.yaml: escreva uma lista, por exemplo '- checkin: 5'.")
+    pauta = []
+    for linha in linhas:
+        if not isinstance(linha, dict) or len(linha) != 1:
+            raise Erro(f"pauta.yaml: linha fora do formato '- nome: minutos': {linha}")
+        (nome, minutos), = linha.items()
+        if type(minutos) is not int or minutos <= 0:
+            raise Erro(f"pauta.yaml: os minutos de '{nome}' devem ser um número inteiro maior que zero.")
+        if any(nome == n for n, _ in pauta):
+            raise Erro(f"pauta.yaml: '{nome}' aparece duas vezes.")
+        pauta.append((str(nome), minutos))
+    return pauta
+
+
 def ler_blocos(indicadores):
     blocos, ids = [], set()
-    for caminho in sorted((RAIZ / "conteudo" / "blocos").glob("*.yaml")):
+    pasta = RAIZ / "conteudo" / "blocos"
+    for nome, minutos in ler_pauta():
+        caminho = pasta / f"{nome}.yaml"
+        if not caminho.is_file():
+            raise Erro(f"pauta.yaml: não existe o arquivo conteudo/blocos/{nome}.yaml.")
         bloco = ler_yaml(caminho)
         tipo = bloco.get("tipo")
         if tipo not in TIPOS:
             raise Erro(f"{caminho.name}: tipo '{tipo}' desconhecido. Use: {', '.join(sorted(TIPOS))}.")
-        if not bloco.get("titulo") or not isinstance(bloco.get("minutos"), int) or bloco["minutos"] <= 0:
-            raise Erro(f"{caminho.name}: informe 'titulo' e 'minutos' (número inteiro maior que zero).")
+        if not bloco.get("titulo"):
+            raise Erro(f"{caminho.name}: informe 'titulo'.")
         for acao in bloco.get("acoes", []):
             if acao.get("status") not in STATUS_PDI:
                 raise Erro(f"{caminho.name}: status de PDI deve ser um de: {', '.join(sorted(STATUS_PDI))}.")
@@ -201,12 +226,11 @@ def ler_blocos(indicadores):
             if not ident or ident in ids:
                 raise Erro(f"{caminho.name}: cada decisão precisa de um 'id' único.")
             ids.add(ident)
-        bloco["id"] = re.sub(r"^\d+-", "", caminho.stem)
-        if any(b["id"] == bloco["id"] for b in blocos):
-            raise Erro(f"{caminho.name}: já existe um bloco com o nome '{bloco['id']}'.")
+        bloco["id"], bloco["minutos"] = nome, minutos
         blocos.append(substituir(bloco, indicadores, caminho.name))
-    if not blocos:
-        raise Erro("Não há blocos em conteudo/blocos/.")
+    ocultos = sorted({p.stem for p in pasta.glob("*.yaml")} - {b["id"] for b in blocos})
+    if ocultos:
+        print(f"Aviso: fora da pauta: {', '.join(ocultos)}")
     return blocos
 
 

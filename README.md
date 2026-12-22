@@ -17,8 +17,13 @@ Abra `dist/painel.html` no Edge ou no Chrome.
 
 1. Atualize `dados/indicadores.xlsx`.
 2. Atualize `conteudo/reuniao.yaml`. Mude o `id` ou a `data` para começar sem as notas antigas.
-3. Edite `conteudo/blocos/`. O menu segue a ordem dos nomes dos arquivos.
+3. Edite os textos em `conteudo/blocos/`. Mude a ordem e os minutos em `conteudo/pauta.yaml`.
 4. Execute `python build.py`.
+
+## Cronômetro
+
+O tempo conta no bloco que está na tela. Quando você muda de bloco, o anterior para e o novo conta.
+O número grande é o tempo total. A barra e o menu mostram o tempo de cada bloco, em vermelho se passar.
 
 ## Excel
 

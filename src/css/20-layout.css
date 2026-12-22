@@ -10,7 +10,9 @@
 #menu button:hover{color:var(--texto)}
 #menu button[aria-current="step"]{color:var(--texto);font-weight:650}
 #menu button[aria-current="step"] .trilho{margin:2px 0;background:var(--verde-claro)}
-#menu button.previsto-agora:not([aria-current]) .nome{color:var(--acento);font-weight:650}
+#menu button.estourou .min{color:var(--critico);font-weight:650}
+.previsto .estourou{color:var(--critico);font-weight:600}
+.barra.estourou i{background:var(--critico)}
 
 .palco{display:flex;flex-direction:column;min-height:100vh;min-width:0}
 .topo{position:sticky;top:0;z-index:20;background:var(--fundo);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;padding:.6rem 2.5rem}

@@ -6,7 +6,8 @@ Este projeto gera um único arquivo HTML, offline, para uma reunião 1:1. Respon
 
 | Pedido | Arquivo |
 |---|---|
-| Textos, pauta, decisões, PDI | `conteudo/blocos/*.yaml` |
+| Ordem e minutos da pauta | `conteudo/pauta.yaml` |
+| Textos, decisões, PDI | `conteudo/blocos/*.yaml` |
 | Título, data, horário, nomes | `conteudo/reuniao.yaml` |
 | Números | `dados/indicadores.xlsx` |
 | Cores e fontes | `src/css/00-tokens.css` |

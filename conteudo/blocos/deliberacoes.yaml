@@ -1,6 +1,5 @@
 tipo: deliberacoes
 titulo: Deliberações
-minutos: 15
 decisoes:
   - id: dec01
     titulo: Priorizar a redução do prazo de atendimento

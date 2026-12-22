@@ -79,7 +79,9 @@ kbd{font:600 .9em var(--fonte-texto);border:1px solid var(--linha);border-radius
 #menu button:hover{color:var(--texto)}
 #menu button[aria-current="step"]{color:var(--texto);font-weight:650}
 #menu button[aria-current="step"] .trilho{margin:2px 0;background:var(--verde-claro)}
-#menu button.previsto-agora:not([aria-current]) .nome{color:var(--acento);font-weight:650}
+#menu button.estourou .min{color:var(--critico);font-weight:650}
+.previsto .estourou{color:var(--critico);font-weight:600}
+.barra.estourou i{background:var(--critico)}
 
 .palco{display:flex;flex-direction:column;min-height:100vh;min-width:0}
 .topo{position:sticky;top:0;z-index:20;background:var(--fundo);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;padding:.6rem 2.5rem}
@@ -241,8 +243,8 @@ dialog::backdrop{background:rgb(15 20 25/.5)}
       <button type="button" id="btn-iniciar" class="botao icone-so"></button>
     </div>
     <div class="previsto">
-      <div class="previsto-texto"><span id="previsto"></span><button type="button" id="btn-ir" class="link" hidden>Ir para este bloco</button></div>
-      <div class="barra" role="progressbar" aria-label="Tempo do bloco previsto" aria-valuemin="0" aria-valuemax="100" id="barra"><i></i></div>
+      <div class="previsto-texto"><span id="previsto"></span></div>
+      <div class="barra" role="progressbar" aria-label="Tempo do bloco atual" aria-valuemin="0" aria-valuemax="100" id="barra"><i></i></div>
     </div>
     <div class="modos">
       <button type="button" id="btn-apresentar" class="botao" aria-pressed="false" title="Modo apresentação. Atalho: P"><span data-icone="presentation"></span>Apresentar</button>
@@ -272,7 +274,7 @@ dialog::backdrop{background:rgb(15 20 25/.5)}
 <dialog id="detalhe" aria-labelledby="detalhe-titulo"></dialog>
 <div id="recado" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="DATA">{"reuniao": {"id": "1a1-exemplo", "titulo": "1:1 de liderança", "data": "2027-01-12", "hora_inicio": "14:00", "participantes": {"lider": "Nome do líder", "superior": "Nome do líder do líder"}, "exemplo": true}, "blocos": [{"tipo": "abertura", "titulo": "Abertura", "minutos": 2, "texto": "Objetivo: **decidir o que está parado** e alinhar as prioridades do mês.\n", "id": "abertura"}, {"tipo": "checkin", "titulo": "Check-in", "minutos": 5, "perguntas": ["Como você está neste mês?", "O que mais consome a sua energia agora?", "Onde você precisa de apoio?"], "id": "checkin"}, {"tipo": "indicadores", "titulo": "Indicadores chave", "minutos": 12, "texto": "O prazo médio está em **6,8 dias** para uma meta de 5 dias.\nOs números vêm do [contrato de gestão|Acordo que define as metas da área e como medir cada uma.].\n", "id": "indicadores"}, {"tipo": "deliberacoes", "titulo": "Deliberações", "minutos": 15, "decisoes": [{"id": "dec01", "titulo": "Priorizar a redução do prazo de atendimento", "contexto": "O prazo médio está em 6,8 dias. A meta é 5 dias.", "por_que_agora": "O indicador está **crítico** e pesa na avaliação do ciclo.", "opcoes": ["Manter o plano atual e acompanhar por mais um mês.", "Realocar uma pessoa para a fila crítica por 60 dias.", "Contratar apoio temporário."], "recomendacao": "Realocar uma pessoa por 60 dias e rever o resultado no próximo ciclo."}, {"id": "dec02", "titulo": "Revisar a meta de execução do orçamento", "contexto": "A execução está em 81% contra 95% previstos.", "por_que_agora": "A janela de revisão do contrato fecha neste trimestre.", "opcoes": ["Manter a meta.", "Propor nova meta com justificativa formal."], "recomendacao": "Manter a meta e apresentar um plano de recuperação."}], "id": "deliberacoes"}, {"tipo": "atualizacoes", "titulo": "Atualizações rápidas", "minutos": 4, "itens": [{"tema": "Projeto de automação", "onde_estamos": "Piloto em andamento com uma equipe.", "proximo_passo": "Avaliar o resultado em duas semanas."}, {"tema": "Vaga em aberto", "onde_estamos": "Entrevistas em andamento.", "proximo_passo": "Escolher a pessoa finalista."}, {"tema": "Satisfação", "onde_estamos": "Resultado de 82% no período.", "proximo_passo": "Ler os comentários e definir duas ações."}], "id": "atualizacoes"}, {"tipo": "ceo", "titulo": "Lista para o CEO", "minutos": 2, "texto": "Entram aqui os itens fixos e as decisões marcadas como **Levar ao CEO**.", "itens": ["Risco de não cumprir a meta de prazo no ciclo."], "id": "ceo"}, {"tipo": "pdi", "titulo": "PDI e feedback", "minutos": 4, "acoes": [{"acao": "Conduzir a apresentação trimestral", "competencia": "Comunicação executiva", "prazo": "mar/2027", "status": "andamento"}, {"acao": "Delegar a rotina de indicadores", "competencia": "Desenvolvimento do time", "prazo": "fev/2027", "status": "atencao"}, {"acao": "Concluir o curso de gestão de projetos", "competencia": "Gestão", "prazo": "dez/2026", "status": "concluido"}], "perguntas": ["O que devo fazer mais, menos ou diferente?", "Qual competência vai pesar mais no próximo ciclo?", "Que oportunidade de exposição você vê para os próximos seis meses?"], "rascunho": "Objetivo de desenvolvimento:\nCompetência foco:\nAções (o quê, até quando):\nApoio necessário:\nComo medir o avanço:\n", "id": "pdi"}, {"tipo": "fechamento", "titulo": "Fechamento", "minutos": 1, "texto": "Revise o email, copie e baixe o registro da reunião.", "id": "fechamento"}], "indicadores": [{"id": "ind01", "nome": "Entregas no prazo", "unidade": "%", "meta": 90, "realizado": 92, "anterior": 88, "sentido": "maior", "status": "ok", "referencia": "dez/2026", "fonte": "Sistema de projetos (exemplo)", "analise": "Meta cumprida no período.", "texto": {"meta": "90%", "realizado": "92%", "anterior": "88%"}, "historico": [{"periodo": "ago/2026", "valor": 84, "texto": "84%"}, {"periodo": "set/2026", "valor": 86, "texto": "86%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 88, "texto": "88%"}, {"periodo": "dez/2026", "valor": 92, "texto": "92%"}]}, {"id": "ind02", "nome": "Prazo médio de atendimento", "unidade": "dias", "meta": 5, "realizado": 6.8, "anterior": 6.1, "sentido": "menor", "status": "critico", "referencia": "dez/2026", "fonte": "Sistema de chamados (exemplo)", "analise": "A fila crítica cresceu.", "texto": {"meta": "5 dias", "realizado": "6,8 dias", "anterior": "6,1 dias"}, "historico": [{"periodo": "ago/2026", "valor": 5.4, "texto": "5,4 dias"}, {"periodo": "set/2026", "valor": 5.6, "texto": "5,6 dias"}, {"periodo": "out/2026", "valor": 5.9, "texto": "5,9 dias"}, {"periodo": "nov/2026", "valor": 6.1, "texto": "6,1 dias"}, {"periodo": "dez/2026", "valor": 6.8, "texto": "6,8 dias"}]}, {"id": "ind03", "nome": "Satisfação do cliente interno", "unidade": "%", "meta": 85, "realizado": 82, "anterior": 84, "sentido": "maior", "status": "atencao", "referencia": "4º tri/2026", "fonte": "Pesquisa interna (exemplo)", "analise": "Queda leve em relação ao período anterior.", "texto": {"meta": "85%", "realizado": "82%", "anterior": "84%"}, "historico": [{"periodo": "ago/2026", "valor": 86, "texto": "86%"}, {"periodo": "set/2026", "valor": 85, "texto": "85%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 84, "texto": "84%"}, {"periodo": "dez/2026", "valor": 82, "texto": "82%"}]}, {"id": "ind04", "nome": "Execução do orçamento", "unidade": "%", "meta": 95, "realizado": 81, "anterior": 74, "sentido": "maior", "status": "critico", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Duas compras foram adiadas.", "texto": {"meta": "95%", "realizado": "81%", "anterior": "74%"}, "historico": [{"periodo": "ago/2026", "valor": 40, "texto": "40%"}, {"periodo": "set/2026", "valor": 52, "texto": "52%"}, {"periodo": "out/2026", "valor": 63, "texto": "63%"}, {"periodo": "nov/2026", "valor": 74, "texto": "74%"}, {"periodo": "dez/2026", "valor": 81, "texto": "81%"}]}, {"id": "ind05", "nome": "Custo por atendimento", "unidade": "R$", "meta": 42, "realizado": 39.5, "anterior": 41.2, "sentido": "menor", "status": "ok", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Redução com a automação.", "texto": {"meta": "R$ 42,00", "realizado": "R$ 39,50", "anterior": "R$ 41,20"}, "historico": [{"periodo": "ago/2026", "valor": 44, "texto": "R$ 44,00"}, {"periodo": "set/2026", "valor": 43.1, "texto": "R$ 43,10"}, {"periodo": "out/2026", "valor": 42, "texto": "R$ 42,00"}, {"periodo": "nov/2026", "valor": 41.2, "texto": "R$ 41,20"}, {"periodo": "dez/2026", "valor": 39.5, "texto": "R$ 39,50"}]}], "gerado_em": "22/12/2026 19:38"}</script>
+<script type="application/json" id="DATA">{"reuniao": {"id": "1a1-exemplo", "titulo": "1:1 de liderança", "data": "2027-01-12", "hora_inicio": "14:00", "participantes": {"lider": "Nome do líder", "superior": "Nome do líder do líder"}, "exemplo": true}, "blocos": [{"tipo": "abertura", "titulo": "Abertura", "texto": "Objetivo: **decidir o que está parado** e alinhar as prioridades do mês.\n", "id": "abertura", "minutos": 2}, {"tipo": "checkin", "titulo": "Check-in", "perguntas": ["Como você está neste mês?", "O que mais consome a sua energia agora?", "Onde você precisa de apoio?"], "id": "checkin", "minutos": 5}, {"tipo": "indicadores", "titulo": "Indicadores chave", "texto": "O prazo médio está em **6,8 dias** para uma meta de 5 dias.\nOs números vêm do [contrato de gestão|Acordo que define as metas da área e como medir cada uma.].\n", "id": "indicadores", "minutos": 12}, {"tipo": "deliberacoes", "titulo": "Deliberações", "decisoes": [{"id": "dec01", "titulo": "Priorizar a redução do prazo de atendimento", "contexto": "O prazo médio está em 6,8 dias. A meta é 5 dias.", "por_que_agora": "O indicador está **crítico** e pesa na avaliação do ciclo.", "opcoes": ["Manter o plano atual e acompanhar por mais um mês.", "Realocar uma pessoa para a fila crítica por 60 dias.", "Contratar apoio temporário."], "recomendacao": "Realocar uma pessoa por 60 dias e rever o resultado no próximo ciclo."}, {"id": "dec02", "titulo": "Revisar a meta de execução do orçamento", "contexto": "A execução está em 81% contra 95% previstos.", "por_que_agora": "A janela de revisão do contrato fecha neste trimestre.", "opcoes": ["Manter a meta.", "Propor nova meta com justificativa formal."], "recomendacao": "Manter a meta e apresentar um plano de recuperação."}], "id": "deliberacoes", "minutos": 15}, {"tipo": "atualizacoes", "titulo": "Atualizações rápidas", "itens": [{"tema": "Projeto de automação", "onde_estamos": "Piloto em andamento com uma equipe.", "proximo_passo": "Avaliar o resultado em duas semanas."}, {"tema": "Vaga em aberto", "onde_estamos": "Entrevistas em andamento.", "proximo_passo": "Escolher a pessoa finalista."}, {"tema": "Satisfação", "onde_estamos": "Resultado de 82% no período.", "proximo_passo": "Ler os comentários e definir duas ações."}], "id": "atualizacoes", "minutos": 4}, {"tipo": "ceo", "titulo": "Lista para o CEO", "texto": "Entram aqui os itens fixos e as decisões marcadas como **Levar ao CEO**.", "itens": ["Risco de não cumprir a meta de prazo no ciclo."], "id": "ceo", "minutos": 2}, {"tipo": "pdi", "titulo": "PDI e feedback", "acoes": [{"acao": "Conduzir a apresentação trimestral", "competencia": "Comunicação executiva", "prazo": "mar/2027", "status": "andamento"}, {"acao": "Delegar a rotina de indicadores", "competencia": "Desenvolvimento do time", "prazo": "fev/2027", "status": "atencao"}, {"acao": "Concluir o curso de gestão de projetos", "competencia": "Gestão", "prazo": "dez/2026", "status": "concluido"}], "perguntas": ["O que devo fazer mais, menos ou diferente?", "Qual competência vai pesar mais no próximo ciclo?", "Que oportunidade de exposição você vê para os próximos seis meses?"], "rascunho": "Objetivo de desenvolvimento:\nCompetência foco:\nAções (o quê, até quando):\nApoio necessário:\nComo medir o avanço:\n", "id": "pdi", "minutos": 4}, {"tipo": "fechamento", "titulo": "Fechamento", "texto": "Revise o email, copie e baixe o registro da reunião.", "id": "fechamento", "minutos": 1}], "indicadores": [{"id": "ind01", "nome": "Entregas no prazo", "unidade": "%", "meta": 90, "realizado": 92, "anterior": 88, "sentido": "maior", "status": "ok", "referencia": "dez/2026", "fonte": "Sistema de projetos (exemplo)", "analise": "Meta cumprida no período.", "texto": {"meta": "90%", "realizado": "92%", "anterior": "88%"}, "historico": [{"periodo": "ago/2026", "valor": 84, "texto": "84%"}, {"periodo": "set/2026", "valor": 86, "texto": "86%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 88, "texto": "88%"}, {"periodo": "dez/2026", "valor": 92, "texto": "92%"}]}, {"id": "ind02", "nome": "Prazo médio de atendimento", "unidade": "dias", "meta": 5, "realizado": 6.8, "anterior": 6.1, "sentido": "menor", "status": "critico", "referencia": "dez/2026", "fonte": "Sistema de chamados (exemplo)", "analise": "A fila crítica cresceu.", "texto": {"meta": "5 dias", "realizado": "6,8 dias", "anterior": "6,1 dias"}, "historico": [{"periodo": "ago/2026", "valor": 5.4, "texto": "5,4 dias"}, {"periodo": "set/2026", "valor": 5.6, "texto": "5,6 dias"}, {"periodo": "out/2026", "valor": 5.9, "texto": "5,9 dias"}, {"periodo": "nov/2026", "valor": 6.1, "texto": "6,1 dias"}, {"periodo": "dez/2026", "valor": 6.8, "texto": "6,8 dias"}]}, {"id": "ind03", "nome": "Satisfação do cliente interno", "unidade": "%", "meta": 85, "realizado": 82, "anterior": 84, "sentido": "maior", "status": "atencao", "referencia": "4º tri/2026", "fonte": "Pesquisa interna (exemplo)", "analise": "Queda leve em relação ao período anterior.", "texto": {"meta": "85%", "realizado": "82%", "anterior": "84%"}, "historico": [{"periodo": "ago/2026", "valor": 86, "texto": "86%"}, {"periodo": "set/2026", "valor": 85, "texto": "85%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 84, "texto": "84%"}, {"periodo": "dez/2026", "valor": 82, "texto": "82%"}]}, {"id": "ind04", "nome": "Execução do orçamento", "unidade": "%", "meta": 95, "realizado": 81, "anterior": 74, "sentido": "maior", "status": "critico", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Duas compras foram adiadas.", "texto": {"meta": "95%", "realizado": "81%", "anterior": "74%"}, "historico": [{"periodo": "ago/2026", "valor": 40, "texto": "40%"}, {"periodo": "set/2026", "valor": 52, "texto": "52%"}, {"periodo": "out/2026", "valor": 63, "texto": "63%"}, {"periodo": "nov/2026", "valor": 74, "texto": "74%"}, {"periodo": "dez/2026", "valor": 81, "texto": "81%"}]}, {"id": "ind05", "nome": "Custo por atendimento", "unidade": "R$", "meta": 42, "realizado": 39.5, "anterior": 41.2, "sentido": "menor", "status": "ok", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Redução com a automação.", "texto": {"meta": "R$ 42,00", "realizado": "R$ 39,50", "anterior": "R$ 41,20"}, "historico": [{"periodo": "ago/2026", "valor": 44, "texto": "R$ 44,00"}, {"periodo": "set/2026", "valor": 43.1, "texto": "R$ 43,10"}, {"periodo": "out/2026", "valor": 42, "texto": "R$ 42,00"}, {"periodo": "nov/2026", "valor": 41.2, "texto": "R$ 41,20"}, {"periodo": "dez/2026", "valor": 39.5, "texto": "R$ 39,50"}]}], "gerado_em": "22/12/2026 20:15"}</script>
 <script>
 "use strict";
 /* Base: dados, estado salvo no navegador e funções de texto. */
@@ -283,7 +285,7 @@ const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
 const $$ = (seletor, raiz = document) => [...raiz.querySelectorAll(seletor)];
 
 const CHAVE = "painel-1a1:" + DATA.reuniao.id + ":" + DATA.reuniao.data;
-const PADRAO = { campos: {}, privadas: {}, decisoes: {}, ceo: [], relogio: { acumulado: 0, desde: null }, tema: null, apresentacao: false, vista: "tabela" };
+const PADRAO = { campos: {}, privadas: {}, decisoes: {}, ceo: [], relogio: { blocos: {}, ativo: null, desde: null }, tema: null, apresentacao: false, vista: "tabela" };
 let estado = structuredClone(PADRAO);
 try {
   Object.assign(estado, JSON.parse(localStorage.getItem(CHAVE)) || {});
@@ -554,39 +556,45 @@ App.acoes = {
   "copiar-json": () => copiar(JSON.stringify(registro(), null, 2))
 };
 
-/* Cronômetro. Guarda o instante de início, então continua certo após recarregar. */
+/* Cronômetro por bloco: o tempo conta no bloco que está na tela.
+   Guarda o instante de início, então continua certo após recarregar. */
 const TOTAL = DATA.blocos.reduce((s, b) => s + b.minutos * 60, 0);
-const decorrido = () => Math.floor((estado.relogio.acumulado + (estado.relogio.desde ? Date.now() - estado.relogio.desde : 0)) / 1000);
 const mmss = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+if (!estado.relogio.blocos) estado.relogio = { blocos: {}, ativo: null, desde: null };
 
-/* Bloco que o plano prevê para o tempo decorrido. */
-function previsto(t) {
-  let inicio = 0;
-  for (let i = 0; i < DATA.blocos.length; i++) {
-    const duracao = DATA.blocos[i].minutos * 60;
-    if (t < inicio + duracao) return { i, inicio, duracao };
-    inicio += duracao;
+const gasto = id => {
+  const r = estado.relogio;
+  return (r.blocos[id] || 0) + (r.desde && r.ativo === id ? Date.now() - r.desde : 0);
+};
+const decorrido = () => Math.floor(DATA.blocos.reduce((s, b) => s + gasto(b.id), 0) / 1000);
+
+/* Fecha a contagem do bloco ativo e passa a contar no bloco informado. */
+App.contarEm = id => {
+  const r = estado.relogio;
+  if (r.ativo === id) return;
+  if (r.desde) {
+    r.blocos[r.ativo] = gasto(r.ativo);
+    r.desde = Date.now();
   }
-  const i = DATA.blocos.length - 1;
-  const duracao = DATA.blocos[i].minutos * 60;
-  return { i, inicio: TOTAL - duracao, duracao };
-}
+  r.ativo = id;
+  salvar();
+};
 
 App.atualizarRelogio = () => {
   const t = decorrido();
-  const p = previsto(t);
-  const fracao = Math.min(1, (t - p.inicio) / p.duracao);
-  const titulo = DATA.blocos[p.i].titulo;
+  const bloco = DATA.blocos[App.atual];
+  const usado = Math.floor(gasto(bloco.id) / 1000);
+  const plano = bloco.minutos * 60;
+  const fracao = Math.min(1, usado / plano);
   $("#tempo").textContent = mmss(t);
   $("#tempo").classList.toggle("estourou", t > TOTAL);
-  $("#previsto").textContent = t >= TOTAL
-    ? (t > TOTAL ? `Tempo excedido em ${mmss(t - TOTAL)}` : "Tempo encerrado")
-    : !t ? `Cronômetro parado. Primeiro bloco: ${titulo}`
-    : `Previsto agora: ${titulo}, restam ${mmss(p.inicio + p.duracao - t)}`;
+  $("#previsto").textContent = `${bloco.titulo}: ${mmss(usado)} de ${mmss(plano)}`
+    + (usado > plano ? `, passou ${mmss(usado - plano)}` : "");
+  $("#previsto").classList.toggle("estourou", usado > plano);
   $("#barra i").style.width = fracao * 100 + "%";
+  $("#barra").classList.toggle("estourou", usado > plano);
   $("#barra").setAttribute("aria-valuenow", Math.round(fracao * 100));
-  $("#btn-ir").hidden = !t || p.i === App.atual;
-  $("#btn-ir").dataset.ir = p.i;
+
   const acao = estado.relogio.desde ? "Pausar" : t ? "Continuar" : "Iniciar";
   const iniciar = $("#btn-iniciar");
   if (iniciar.getAttribute("aria-label") !== acao) {
@@ -595,27 +603,27 @@ App.atualizarRelogio = () => {
     iniciar.innerHTML = icone(acao === "Pausar" ? "pause" : "play");
   }
 
-  let inicio = 0;
   $$("#menu button").forEach((botao, i) => {
-    const duracao = DATA.blocos[i].minutos * 60;
-    const feito = Math.max(0, Math.min(1, (t - inicio) / duracao)) * 100 + "%";
+    const b = DATA.blocos[i];
+    const s = Math.floor(gasto(b.id) / 1000);
+    const feito = Math.min(1, s / (b.minutos * 60)) * 100 + "%";
     $(".trilho i", botao).style.height = feito;
     botao.style.setProperty("--feito", feito);
-    botao.classList.toggle("previsto-agora", t > 0 && i === p.i);
-    inicio += duracao;
+    $(".min", botao).textContent = s ? `${mmss(s)} / ${b.minutos}` : `${b.minutos} min`;
+    botao.classList.toggle("estourou", s > b.minutos * 60);
   });
 };
 
 App.alternarRelogio = () => {
   const r = estado.relogio;
-  if (r.desde) { r.acumulado += Date.now() - r.desde; r.desde = null; }
+  if (r.desde) { r.blocos[r.ativo] = gasto(r.ativo); r.desde = null; }
   else r.desde = Date.now();
   salvar();
   App.atualizarRelogio();
 };
 App.zerarRelogio = () => {
-  if (decorrido() && !confirm("Zerar o cronômetro?")) return;
-  estado.relogio = { acumulado: 0, desde: null };
+  if (decorrido() && !confirm("Zerar o cronômetro de todos os blocos?")) return;
+  estado.relogio = { blocos: {}, ativo: DATA.blocos[App.atual].id, desde: null };
   salvar();
   App.atualizarRelogio();
 };
@@ -631,6 +639,7 @@ App.irPara = (i, rolar = true) => {
   $("#posicao").textContent = `${App.atual + 1} de ${DATA.blocos.length}`;
   $("#btn-anterior").disabled = App.atual === 0;
   $("#btn-proximo").disabled = App.atual === DATA.blocos.length - 1;
+  App.contarEm(DATA.blocos[App.atual].id);
   history.replaceState(null, "", "#" + DATA.blocos[App.atual].id);
   App.desenharCEO();
   App.desenharEmail();

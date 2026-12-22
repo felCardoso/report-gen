@@ -7,7 +7,7 @@ const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
 const $$ = (seletor, raiz = document) => [...raiz.querySelectorAll(seletor)];
 
 const CHAVE = "painel-1a1:" + DATA.reuniao.id + ":" + DATA.reuniao.data;
-const PADRAO = { campos: {}, privadas: {}, decisoes: {}, ceo: [], relogio: { acumulado: 0, desde: null }, tema: null, apresentacao: false, vista: "tabela" };
+const PADRAO = { campos: {}, privadas: {}, decisoes: {}, ceo: [], relogio: { blocos: {}, ativo: null, desde: null }, tema: null, apresentacao: false, vista: "tabela" };
 let estado = structuredClone(PADRAO);
 try {
   Object.assign(estado, JSON.parse(localStorage.getItem(CHAVE)) || {});

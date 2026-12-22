@@ -9,6 +9,7 @@ App.irPara = (i, rolar = true) => {
   $("#posicao").textContent = `${App.atual + 1} de ${DATA.blocos.length}`;
   $("#btn-anterior").disabled = App.atual === 0;
   $("#btn-proximo").disabled = App.atual === DATA.blocos.length - 1;
+  App.contarEm(DATA.blocos[App.atual].id);
   history.replaceState(null, "", "#" + DATA.blocos[App.atual].id);
   App.desenharCEO();
   App.desenharEmail();
