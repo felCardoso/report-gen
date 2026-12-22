@@ -4,6 +4,12 @@ function registro() {
   return {
     esquema: "painel-1a1/v1",
     reuniao: { titulo: DATA.reuniao.titulo, data: DATA.reuniao.data, participantes: DATA.reuniao.participantes, dados_de_exemplo: !!DATA.reuniao.exemplo },
+    tempos: {
+      unidade: "segundos",
+      previsto_total: TOTAL,
+      usado_total: decorrido(),
+      blocos: DATA.blocos.map(b => ({ id: b.id, titulo: b.titulo, previsto: b.minutos * 60, usado: Math.floor(gasto(b.id) / 1000) }))
+    },
     checkin: valorCampo("checkin"),
     indicadores: DATA.indicadores.map(i => ({ id: i.id, nome: i.nome, unidade: i.unidade, meta: i.meta, realizado: i.realizado,
       anterior: i.anterior, sentido: i.sentido, status: i.status, referencia: i.referencia, fonte: i.fonte, analise: i.analise })),
