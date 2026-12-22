@@ -1,5 +1,5 @@
 @media print{
-  :root,:root[data-tema="escuro"]{--fundo:#fff;--superficie:#fff;--texto:#111C24;--suave:#4A5760;--linha:#C9D0D5;--acento:#05662B;--acento-texto:#fff;--destaque:#008F2F;
+  :root,:root[data-tema="escuro"]{--fundo:#fff;--superficie:#fff;--texto:#111C24;--suave:#4A5760;--linha:#C9D0D5;--acento:#05662B;--acento-texto:#fff;--destaque:#05662B;
     --ok:#05662B;--ok-fundo:#E4F7D3;--atencao:#7A4B00;--atencao-fundo:#FFEFC7;--critico:#A3201A;--critico-fundo:#FDE2E0;--neutro:#47545F;--neutro-fundo:#E6EAED;color-scheme:light}
   @page{margin:14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}

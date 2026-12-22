@@ -6,21 +6,22 @@
 :root{
   --fonte-titulo:Poppins,"Segoe UI",system-ui,sans-serif; --fonte-texto:Inter,"Segoe UI",system-ui,sans-serif;
   --verde-claro:#7DDE21; --verde-escuro:#05662B; --verde:#008F2F; --branco:#FFFFFF;
-  --fundo:#F3F5F6; --superficie:var(--branco); --linha:#D9DFE3;
+  --fundo:#FAFBFB; --superficie:var(--branco); --linha:#D9DFE3;
   --texto:#1F2A33; --suave:#55636E;
-  --slate:#2F3D49; --slate-texto:#E7ECEF; --slate-suave:#A9B6C0; --slate-linha:#47586A;
-  --acento:var(--verde-escuro); --acento-texto:var(--branco); --destaque:var(--verde);
-  --ok:#05662B; --ok-fundo:#E4F7D3;
+  --menu:var(--verde-escuro); --menu-texto:#FFFFFF; --menu-suave:#D5EFC2; --menu-trilho:#2F8250;
+  --barra:var(--verde-claro); --barra-fundo:#DCE9D6; --tinta-verde:#05351A;
+  --acento:var(--verde-escuro); --acento-texto:var(--branco); --destaque:var(--verde-escuro);
+  --ok:#05662B; --ok-fundo:#E5F8D3;
   --atencao:#7A4B00; --atencao-fundo:#FFEFC7;
   --critico:#A3201A; --critico-fundo:#FDE2E0;
   --neutro:#47545F; --neutro-fundo:#E6EAED;
-  --privado-fundo:#EEF1F3;
+  --privado-fundo:#F1F4F2;
   color-scheme:light;
 }
 :root[data-tema="escuro"]{
   --fundo:#141A20; --superficie:#1D252D; --linha:#34414D;
   --texto:#E9EEF1; --suave:#9FADB8;
-  --slate:#0F1419; --slate-linha:#2C3945;
+  --barra-fundo:#2B3641;
   --acento:var(--verde-claro); --acento-texto:#0B2410; --destaque:var(--verde-claro);
   --ok:#A5EE62; --ok-fundo:#1E3A14;
   --atencao:#FFCF66; --atencao-fundo:#3E2F0C;
