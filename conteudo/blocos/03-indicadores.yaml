@@ -1,0 +1,6 @@
+tipo: indicadores
+titulo: Indicadores chave
+minutos: 12
+texto: |
+  O prazo médio está em **{{ind02.realizado}}** para uma meta de {{ind02.meta}}.
+  Os números vêm do [contrato de gestão|Acordo que define as metas da área e como medir cada uma.].

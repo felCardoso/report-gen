@@ -1,0 +1,21 @@
+tipo: deliberacoes
+titulo: Deliberações
+minutos: 15
+decisoes:
+  - id: dec01
+    titulo: Priorizar a redução do prazo de atendimento
+    contexto: O prazo médio está em {{ind02.realizado}}. A meta é {{ind02.meta}}.
+    por_que_agora: O indicador está **{{ind02.status}}** e pesa na avaliação do ciclo.
+    opcoes:
+      - Manter o plano atual e acompanhar por mais um mês.
+      - Realocar uma pessoa para a fila crítica por 60 dias.
+      - Contratar apoio temporário.
+    recomendacao: Realocar uma pessoa por 60 dias e rever o resultado no próximo ciclo.
+  - id: dec02
+    titulo: Revisar a meta de execução do orçamento
+    contexto: A execução está em {{ind04.realizado}} contra {{ind04.meta}} previstos.
+    por_que_agora: A janela de revisão do contrato fecha neste trimestre.
+    opcoes:
+      - Manter a meta.
+      - Propor nova meta com justificativa formal.
+    recomendacao: Manter a meta e apresentar um plano de recuperação.

@@ -1,0 +1,21 @@
+@media screen and (max-width:860px){
+  body{display:block}
+  .termo>span{position:fixed;left:1rem;right:1rem;bottom:1rem;width:auto;max-width:none}
+  .relogio{flex-wrap:wrap}
+  .previsto{flex:1 1 100%;min-width:0}
+  .roteiro{position:static;height:auto;padding:.75rem 0 .25rem}
+  #menu{flex-direction:row;overflow-x:auto}
+  #menu button{flex:0 0 auto;grid-template-columns:auto auto;grid-template-rows:5px auto;gap:0 .4rem;padding:0 .6rem}
+  #menu .trilho{grid-column:1/-1;margin:0}
+  #menu .trilho i{height:100%!important;width:var(--feito,0%)}
+  .topo{position:static;padding:.75rem 1rem}
+  main,.rodape{padding:1.25rem 1rem}
+  .aviso{padding:.4rem 1rem}
+  h1{font-size:1.9rem}
+  .empilha thead{display:none}
+  .empilha,.empilha tbody,.empilha tr,.empilha td{display:block;width:auto!important}
+  .empilha tr{border-bottom:2px solid var(--linha);padding:.4rem 0}
+  .empilha td{border:0;padding:.2rem .8rem;text-align:left!important;white-space:normal!important}
+  .empilha td[data-rotulo]::before{content:attr(data-rotulo) ": ";color:var(--suave);font-weight:600}
+}
+@media (prefers-reduced-motion:no-preference){.barra i,#menu .trilho i{transition:width .4s,height .4s}}

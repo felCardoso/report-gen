@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel 1:1</title>
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<aside class="roteiro" aria-label="Roteiro da reunião">
+  <p class="marca" id="marca"></p>
+  <nav id="menu"></nav>
+</aside>
+
+<div class="palco">
+  <header class="topo">
+    <div class="relogio">
+      <output id="tempo">00:00</output>
+      <span id="total"></span>
+      <button type="button" id="btn-iniciar" class="botao primario">Iniciar</button>
+      <button type="button" id="btn-zerar" class="botao">Zerar</button>
+    </div>
+    <div class="previsto">
+      <div class="previsto-texto"><span id="previsto"></span><button type="button" id="btn-ir" class="link" hidden>Ir para este bloco</button></div>
+      <div class="barra" role="progressbar" aria-label="Tempo do bloco previsto" aria-valuemin="0" aria-valuemax="100" id="barra"><i></i></div>
+    </div>
+    <div class="modos">
+      <button type="button" id="btn-apresentar" class="botao" aria-pressed="false" title="Atalho: P">Modo apresentação</button>
+      <button type="button" id="btn-tema" class="botao">Tema</button>
+      <button type="button" id="btn-imprimir" class="botao">Imprimir / PDF</button>
+    </div>
+  </header>
+
+  <p class="aviso" id="aviso" hidden></p>
+  <main id="conteudo"></main>
+
+  <footer class="rodape">
+    <div class="passos">
+      <button type="button" id="btn-anterior" class="botao">Anterior</button>
+      <span id="posicao"></span>
+      <button type="button" id="btn-proximo" class="botao primario">Próximo</button>
+    </div>
+    <div class="fontes" id="fontes"></div>
+  </footer>
+</div>
+
+<dialog id="detalhe" aria-labelledby="detalhe-titulo"></dialog>
+<div id="recado" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="DATA">__DATA__</script>
+<script>
+__JS__
+</script>
+</body>
+</html>

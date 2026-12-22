@@ -1,0 +1,37 @@
+/* Menu lateral: régua de tempo. A altura de cada item é proporcional aos minutos. */
+.roteiro{background:var(--slate);color:var(--slate-texto);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.25rem 0 1rem;overflow:auto}
+.marca{font-family:var(--fonte-titulo);margin:0 1.25rem 1rem;font-weight:800;font-size:1.05rem}
+#menu{flex:1;display:flex;flex-direction:column}
+#menu button{flex:var(--min) 0 auto;display:grid;grid-template-columns:6px 1fr auto;gap:.7rem;align-items:stretch;text-align:left;background:none;border:0;color:var(--slate-suave);padding:0 1.25rem 0 1rem;min-height:46px}
+#menu .trilho{background:var(--slate-linha);position:relative;margin:2px 0;border-radius:3px;overflow:hidden}
+#menu .trilho i{position:absolute;inset:0 0 auto;height:0;background:var(--verde-claro)}
+#menu .nome,#menu .min{padding:.45rem 0;font-size:.95rem}
+#menu .min{font-variant-numeric:tabular-nums}
+#menu button:hover{color:var(--slate-texto)}
+#menu button[aria-current="step"]{color:var(--branco);background:rgb(255 255 255/.09);font-weight:700}
+#menu button.previsto-agora .nome{color:var(--verde-claro)}
+
+.palco{display:flex;flex-direction:column;min-height:100vh;min-width:0}
+.topo{position:sticky;top:0;z-index:20;background:var(--superficie);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;padding:.7rem 2rem}
+.relogio{display:flex;align-items:center;gap:.6rem}
+#tempo{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;min-width:3.6ch}
+#tempo.estourou{color:var(--critico)}
+#total{color:var(--suave);font-size:.9rem;white-space:nowrap}
+.previsto{flex:1;min-width:220px;font-size:.9rem}
+.previsto-texto{display:flex;justify-content:space-between;gap:.75rem;margin-bottom:.3rem}
+.barra{height:8px;border-radius:4px;background:var(--neutro-fundo);overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--destaque)}
+.modos{display:flex;gap:.5rem;flex-wrap:wrap}
+.aviso{margin:0;max-width:none;background:var(--atencao-fundo);color:var(--atencao);padding:.4rem 2rem;font-weight:600;font-size:.9rem}
+
+main{flex:1;width:100%;max-width:1080px;padding:2rem}
+.secao{display:none}
+.secao.ativa{display:block}
+.intro{font-size:1.1rem}
+
+.rodape{border-top:1px solid var(--linha);padding:1rem 2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+.passos{display:flex;align-items:center;gap:.75rem}
+.fontes{font-size:.8rem;color:var(--suave);max-width:60ch}
+
+#recado{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--slate);color:var(--slate-texto);padding:.6rem 1rem;border-radius:6px;z-index:50}
+#recado:empty{display:none}

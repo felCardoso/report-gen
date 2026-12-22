@@ -1,0 +1,27 @@
+tipo: pdi
+titulo: PDI e feedback
+minutos: 4
+# status: concluido | andamento | atencao | nao_iniciado
+acoes:
+  - acao: Conduzir a apresentação trimestral
+    competencia: Comunicação executiva
+    prazo: mar/2027
+    status: andamento
+  - acao: Delegar a rotina de indicadores
+    competencia: Desenvolvimento do time
+    prazo: fev/2027
+    status: atencao
+  - acao: Concluir o curso de gestão de projetos
+    competencia: Gestão
+    prazo: dez/2026
+    status: concluido
+perguntas:
+  - O que devo fazer mais, menos ou diferente?
+  - Qual competência vai pesar mais no próximo ciclo?
+  - Que oportunidade de exposição você vê para os próximos seis meses?
+rascunho: |
+  Objetivo de desenvolvimento:
+  Competência foco:
+  Ações (o quê, até quando):
+  Apoio necessário:
+  Como medir o avanço:

@@ -1,0 +1,19 @@
+@media print{
+  :root,:root[data-tema="escuro"]{--fundo:#fff;--superficie:#fff;--texto:#111C24;--suave:#4A5760;--linha:#C9D0D5;--acento:#05662B;--acento-texto:#fff;--destaque:#008F2F;
+    --ok:#05662B;--ok-fundo:#E4F7D3;--atencao:#7A4B00;--atencao-fundo:#FFEFC7;--critico:#A3201A;--critico-fundo:#FDE2E0;--neutro:#47545F;--neutro-fundo:#E6EAED;color-scheme:light}
+  @page{margin:14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{display:block;font-size:11pt}
+  .roteiro,.topo,.rodape .passos,.privado,.alternar,.linha-add,.acoes,textarea,dialog,#recado,button.link,.vista-cartoes,.so-tela{display:none!important}
+  .palco{min-height:0;display:block}
+  main{padding:0;max-width:none}
+  .secao{display:block!important;margin-bottom:1.5rem}
+  .vista-tabela{display:table!important}
+  span.copia-impressa{display:inline}
+  div.copia-impressa{display:block;white-space:pre-wrap;border:1px solid var(--linha);padding:.5rem;min-height:1.5rem}
+  .escolhas button:not([aria-pressed="true"]){display:none}
+  .decisao,tr,li{break-inside:avoid}
+  h2,h3,label{break-after:avoid}
+  .termo{border:0}.termo>span{display:none}
+  .rodape{padding:.5rem 0}
+}

@@ -1,0 +1,13 @@
+tipo: atualizacoes
+titulo: Atualizações rápidas
+minutos: 4
+itens:
+  - tema: Projeto de automação
+    onde_estamos: Piloto em andamento com uma equipe.
+    proximo_passo: Avaliar o resultado em duas semanas.
+  - tema: Vaga em aberto
+    onde_estamos: Entrevistas em andamento.
+    proximo_passo: Escolher a pessoa finalista.
+  - tema: Satisfação
+    onde_estamos: Resultado de {{ind03.realizado}} no período.
+    proximo_passo: Ler os comentários e definir duas ações.

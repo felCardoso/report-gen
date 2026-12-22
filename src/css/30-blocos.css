@@ -1,0 +1,46 @@
+table{width:100%;border-collapse:collapse;background:var(--superficie);margin-bottom:1.25rem}
+th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-size:.85rem;color:var(--suave);font-weight:600;border-bottom:2px solid var(--texto)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.status{display:inline-block;padding:.1rem .55rem;border-radius:4px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.status.ok,.status.concluido{background:var(--ok-fundo);color:var(--ok)}
+.status.atencao{background:var(--atencao-fundo);color:var(--atencao)}
+.status.critico{background:var(--critico-fundo);color:var(--critico)}
+.status.andamento,.status.nao_iniciado{background:var(--neutro-fundo);color:var(--neutro)}
+
+.alternar{display:flex;gap:.4rem;margin-bottom:1rem}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.9rem;margin-bottom:1.25rem}
+.indicador{text-align:left;color:inherit;background:var(--superficie);border:1px solid var(--linha);border-top:5px solid var(--cor);border-radius:4px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
+.indicador.ok{--cor:var(--destaque)}.indicador.atencao{--cor:#E09B00}.indicador.critico{--cor:#D0342C}
+.indicador:hover{border-color:var(--destaque);border-top-color:var(--cor)}
+.indicador strong{font-family:var(--fonte-titulo);font-size:2.4rem;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+.indicador small{color:var(--suave)}
+
+.decisao{background:var(--superficie);border:1px solid var(--linha);border-radius:10px;padding:1.4rem;margin-bottom:1.25rem}
+.decisao dl{margin:0}
+.decisao dt{font-weight:700;margin-top:.8rem}
+.decisao dd{margin:0;max-width:70ch}
+.decisao ol{margin:.2rem 0;padding-left:1.3rem}
+.recomendacao{border-left:5px solid var(--destaque);padding:.1rem 0 .1rem .9rem;margin-top:1rem}
+.escolhas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+
+.perguntas li{margin-bottom:.5rem;font-size:1.1rem;max-width:65ch}
+.agenda td:first-child{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;width:1%}
+.lista-ceo li{margin-bottom:.5rem}
+.linha-add{display:flex;gap:.5rem;margin:.8rem 0}
+
+.privado{margin-top:2rem;background:var(--privado-fundo);border:1px dashed var(--suave);border-radius:8px;padding:.3rem 1rem 1rem}
+.privado summary{cursor:pointer;font-weight:600;padding:.5rem 0}
+body.apresentacao .privado{display:none}
+
+.acoes{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+#email{min-height:22rem;font-size:.95rem}
+
+dialog{width:min(560px,94vw);border:1px solid var(--linha);border-radius:12px;background:var(--superficie);color:var(--texto);padding:1.4rem}
+dialog::backdrop{background:rgb(15 20 25/.6)}
+.historico{display:flex;align-items:flex-end;gap:.5rem;height:150px;margin:1rem 0}
+.historico div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.75rem;gap:.2rem}
+.historico i{width:100%;background:var(--destaque);border-radius:3px 3px 0 0}
+
+.copia-impressa{display:none}

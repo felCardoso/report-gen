@@ -1,0 +1,10 @@
+# Dados gerais da reunião. Os blocos ficam em conteudo/blocos/.
+id: 1a1-exemplo
+titulo: 1:1 de liderança
+data: "2027-01-12"
+hora_inicio: "14:00"
+participantes:
+  lider: Nome do líder
+  superior: Nome do líder do líder
+# true mostra o aviso "dados de exemplo". Mude para false com dados reais.
+exemplo: true

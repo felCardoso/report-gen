@@ -1,0 +1,31 @@
+/* Cores e medidas. Mude aqui para mudar o visual inteiro. */
+@font-face{font-family:Inter;src:url(data:font/woff2;base64,__inter__) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Poppins;src:url(data:font/woff2;base64,__poppins-latin-600-normal__) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Poppins;src:url(data:font/woff2;base64,__poppins-latin-700-normal__) format("woff2");font-weight:700 900;font-display:swap}
+
+:root{
+  --fonte-titulo:Poppins,"Segoe UI",system-ui,sans-serif; --fonte-texto:Inter,"Segoe UI",system-ui,sans-serif;
+  --verde-claro:#7DDE21; --verde-escuro:#05662B; --verde:#008F2F; --branco:#FFFFFF;
+  --fundo:#F3F5F6; --superficie:var(--branco); --linha:#D9DFE3;
+  --texto:#1F2A33; --suave:#55636E;
+  --slate:#2F3D49; --slate-texto:#E7ECEF; --slate-suave:#A9B6C0; --slate-linha:#47586A;
+  --acento:var(--verde-escuro); --acento-texto:var(--branco); --destaque:var(--verde);
+  --ok:#05662B; --ok-fundo:#E4F7D3;
+  --atencao:#7A4B00; --atencao-fundo:#FFEFC7;
+  --critico:#A3201A; --critico-fundo:#FDE2E0;
+  --neutro:#47545F; --neutro-fundo:#E6EAED;
+  --privado-fundo:#EEF1F3;
+  color-scheme:light;
+}
+:root[data-tema="escuro"]{
+  --fundo:#141A20; --superficie:#1D252D; --linha:#34414D;
+  --texto:#E9EEF1; --suave:#9FADB8;
+  --slate:#0F1419; --slate-linha:#2C3945;
+  --acento:var(--verde-claro); --acento-texto:#0B2410; --destaque:var(--verde-claro);
+  --ok:#A5EE62; --ok-fundo:#1E3A14;
+  --atencao:#FFCF66; --atencao-fundo:#3E2F0C;
+  --critico:#FF9B94; --critico-fundo:#461B19;
+  --neutro:#C3CED6; --neutro-fundo:#2B3641;
+  --privado-fundo:#252F39;
+  color-scheme:dark;
+}
