@@ -4,9 +4,10 @@ const todasDecisoes = () => DATA.blocos.flatMap(b => b.decisoes || []);
 
 App.blocos.deliberacoes = b => (b.decisoes || []).map(d => `<article class="decisao">
   <h3>${rico(d.titulo)}</h3>
-  <dl><dt>Contexto</dt><dd>${rico(d.contexto)}</dd><dt>Por que agora</dt><dd>${rico(d.por_que_agora)}</dd>
-    <dt>Opções</dt><dd><ol>${(d.opcoes || []).map(o => `<li>${rico(o)}</li>`).join("")}</ol></dd></dl>
-  <div class="recomendacao"><strong>Recomendação.</strong> ${rico(d.recomendacao)}</div>
+  <p class="recomendacao"><strong>Recomendação:</strong> ${rico(d.recomendacao)}</p>
+  <details class="contexto"><summary>${icone("chevron-down")}Contexto e opções</summary>
+    <dl><dt>Contexto</dt><dd>${rico(d.contexto)}</dd><dt>Por que agora</dt><dd>${rico(d.por_que_agora)}</dd>
+      <dt>Opções</dt><dd><ol>${(d.opcoes || []).map(o => `<li>${rico(o)}</li>`).join("")}</ol></dd></dl></details>
   <div class="escolhas" role="group" aria-label="Decisão">
     ${Object.entries(ESCOLHAS).map(([k, v]) => `<button type="button" class="botao" data-decisao="${esc(d.id)}" data-escolha="${k}" aria-pressed="${estado.decisoes[d.id] === k}">${v}</button>`).join("")}
   </div>
@@ -24,13 +25,13 @@ function listaCEO() {
 
 App.blocos.ceo = () => `<div id="itens-ceo"></div>
   <form class="linha-add" id="form-ceo"><input type="text" id="novo-ceo" aria-label="Novo item para o CEO" placeholder="Novo item para o CEO">
-  <button class="botao primario">Adicionar</button></form>`;
+  <button class="botao">${icone("plus")}Adicionar</button></form>`;
 
 App.desenharCEO = () => {
   const alvo = $("#itens-ceo");
   if (!alvo) return;
   const itens = listaCEO();
   alvo.innerHTML = itens.length
-    ? `<ul class="lista-ceo">${itens.map(i => `<li>${esc(i.texto)}${i.indice === undefined ? "" : ` <button type="button" class="link" data-remover-ceo="${i.indice}">Remover</button>`}</li>`).join("")}</ul>`
+    ? `<ul class="lista-ceo">${itens.map(i => `<li>${esc(i.texto)}${i.indice === undefined ? "" : ` <button type="button" class="link" data-remover-ceo="${i.indice}" aria-label="Remover ${esc(i.texto)}">${icone("x")}</button>`}</li>`).join("")}</ul>`
     : "<p>Nenhum item. Marque uma decisão como “Levar ao CEO” ou adicione um item abaixo.</p>";
 };

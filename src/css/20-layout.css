@@ -1,41 +1,42 @@
-/* Menu lateral: régua de tempo. A altura de cada item é proporcional aos minutos. */
-.roteiro{background:var(--menu);color:var(--menu-texto);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.25rem 0 1rem;overflow:auto}
-.marca{font-family:var(--fonte-titulo);margin:0 1.25rem 1rem;font-weight:800;font-size:1.05rem}
+/* Menu lateral: a altura de cada item é proporcional aos minutos. */
+.roteiro{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.25rem 0;overflow:auto;border-right:1px solid var(--linha)}
+.marca{margin:0 1.25rem 1.25rem;font-weight:650;color:var(--acento)}
 #menu{flex:1;display:flex;flex-direction:column}
-#menu button{flex:var(--min) 0 auto;display:grid;grid-template-columns:6px 1fr auto;gap:.7rem;align-items:stretch;text-align:left;background:none;border:0;color:var(--menu-suave);padding:0 1.25rem 0 1rem;min-height:46px}
-#menu .trilho{background:var(--menu-trilho);position:relative;margin:2px 0;border-radius:3px;overflow:hidden}
-#menu .trilho i{position:absolute;inset:0 0 auto;height:0;background:var(--verde-claro)}
-#menu .nome,#menu .min{padding:.45rem 0;font-size:.95rem}
-#menu .min{font-variant-numeric:tabular-nums}
-#menu button:hover{color:var(--menu-texto);background:rgb(255 255 255/.1)}
-#menu button[aria-current="step"]{color:var(--tinta-verde);background:var(--verde-claro);font-weight:700}
-#menu button[aria-current="step"] .trilho{background:rgb(5 53 26/.25)}
-#menu button[aria-current="step"] .trilho i{background:var(--verde-escuro)}
-.roteiro :focus-visible{outline-color:var(--verde-claro);outline-offset:-3px}
-#menu button.previsto-agora:not([aria-current]) .nome{text-decoration:underline 3px var(--verde-claro);text-underline-offset:.35em}
+#menu button{flex:var(--min) 0 auto;display:grid;grid-template-columns:4px 1fr auto;gap:.75rem;align-items:stretch;text-align:left;background:none;border:0;color:var(--suave);padding:0 1.25rem 0 1rem;min-height:42px}
+#menu .trilho{position:relative;margin:2px 1px;background:var(--linha);border-radius:2px;overflow:hidden}
+#menu .trilho i{position:absolute;inset:0 0 auto;height:0;background:var(--acento)}
+#menu .nome,#menu .min{padding:.35rem 0;font-size:.9rem}
+#menu .min{font-variant-numeric:tabular-nums;font-size:.8rem;line-height:1.8}
+#menu button:hover{color:var(--texto)}
+#menu button[aria-current="step"]{color:var(--texto);font-weight:650}
+#menu button[aria-current="step"] .trilho{margin:2px 0;background:var(--verde-claro)}
+#menu button.previsto-agora:not([aria-current]) .nome{color:var(--acento);font-weight:650}
 
 .palco{display:flex;flex-direction:column;min-height:100vh;min-width:0}
-.topo{position:sticky;top:0;z-index:20;background:var(--superficie);border-bottom:3px solid var(--verde-claro);display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding:.7rem 2rem}
+.topo{position:sticky;top:0;z-index:20;background:var(--fundo);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;padding:.6rem 2.5rem}
 .relogio{display:flex;align-items:center;gap:.6rem}
-#tempo{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;min-width:3.6ch}
+#tempo{font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;min-width:3.4em}
 #tempo.estourou{color:var(--critico)}
-#total{color:var(--suave);font-size:.9rem;white-space:nowrap}
-.previsto{flex:1;min-width:180px;font-size:.9rem}
+#total{color:var(--suave);font-size:.85rem;white-space:nowrap}
+.previsto{flex:1;min-width:180px;font-size:.85rem;color:var(--suave)}
 .previsto-texto{display:flex;justify-content:space-between;gap:.75rem;margin-bottom:.3rem}
-.barra{height:8px;border-radius:4px;background:var(--barra-fundo);overflow:hidden}
+.barra{height:4px;border-radius:2px;background:var(--barra-fundo);overflow:hidden}
 .barra i{display:block;height:100%;width:0;background:var(--barra)}
-.modos{display:flex;gap:.5rem;flex-wrap:wrap}
-.aviso{margin:0;max-width:none;background:var(--atencao-fundo);color:var(--atencao);padding:.4rem 2rem;font-weight:600;font-size:.9rem}
+.modos{display:flex;gap:.5rem}
+#mais{position:fixed;inset:3.6rem 1rem auto auto;margin:0;padding:.4rem;width:260px;background:var(--superficie);color:var(--texto);border:1px solid var(--linha);border-radius:10px;box-shadow:0 8px 24px rgb(5 53 26/.12)}
+#mais button{display:flex;align-items:center;gap:.6rem;width:100%;min-height:40px;padding:0 .6rem;background:none;border:0;border-radius:6px;text-align:left}
+#mais button:hover{background:var(--privado-fundo)}
+.atalhos{font-size:.75rem;color:var(--suave);margin:.4rem .6rem .2rem;border-top:1px solid var(--linha);padding-top:.5rem}
+.aviso{margin:0;max-width:none;color:var(--atencao);padding:.5rem 2.5rem 0;font-size:.8rem}
 
-main{flex:1;width:100%;max-width:1080px;padding:2rem}
+main{flex:1;width:100%;max-width:880px;padding:2rem 2.5rem 3rem}
 .secao{display:none}
 .secao.ativa{display:block}
-.intro{font-size:1.1rem}
+.intro{font-size:1.05rem;margin-bottom:1.75rem}
 
-.rodape{border-top:1px solid var(--linha);padding:1rem 2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
-.passos{display:flex;align-items:center;gap:.75rem}
-.notas-rodape{font-size:.8rem;color:var(--suave);max-width:60ch}
-.atalhos{margin:0 0 .35rem}
+.rodape{padding:1rem 2.5rem 1.5rem;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+.passos{display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.fontes{font-size:.75rem;color:var(--suave);max-width:52ch}
 
-#recado{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--menu);color:var(--menu-texto);padding:.6rem 1rem;border-radius:6px;z-index:50}
+#recado{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--texto);color:var(--fundo);padding:.6rem 1rem;border-radius:8px;z-index:50}
 #recado:empty{display:none}

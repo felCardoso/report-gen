@@ -1,22 +1,24 @@
 @media screen and (max-width:860px){
   body{display:block}
   .termo>span{position:fixed;left:1rem;right:1rem;bottom:1rem;width:auto;max-width:none}
-  .relogio{flex-wrap:wrap}
   .previsto{flex:1 1 100%;min-width:0}
-  .roteiro{position:static;height:auto;padding:.75rem 0 .25rem}
+  .roteiro{position:static;height:auto;padding:.75rem 0 .25rem;border-right:0;border-bottom:1px solid var(--linha)}
+  .marca{margin-bottom:.5rem}
   #menu{flex-direction:row;overflow-x:auto}
   #menu button{flex:0 0 auto;grid-template-columns:auto auto;grid-template-rows:5px auto;gap:0 .4rem;padding:0 .6rem}
-  #menu .trilho{grid-column:1/-1;margin:0}
+  #menu .trilho,#menu button[aria-current="step"] .trilho{grid-column:1/-1;margin:0}
   #menu .trilho i{height:100%!important;width:var(--feito,0%)}
   .topo{position:static;padding:.6rem 1rem;gap:.5rem}
-  .relogio{width:100%}
-  .relogio #btn-iniciar{margin-left:auto}
-  .modos{width:100%;flex-wrap:nowrap}
-  .modos .botao{flex:1;padding:.35rem .4rem;font-size:.9rem}
+  .modos{flex-wrap:nowrap}
+  .modos #btn-apresentar{width:40px;padding:0;font-size:0;gap:0}
+  .modos #btn-apresentar .icone{width:18px;height:18px}
+  .relogio{flex:1}
+  #mais{inset:auto 1rem 4.5rem 1rem;width:auto}
   .rodape{display:contents}
   .passos{position:sticky;bottom:0;z-index:20;justify-content:space-between;background:var(--superficie);border-top:1px solid var(--linha);padding:.6rem 1rem}
   .notas-rodape{padding:1rem}
   .atalhos{display:none}
+  .previsto{order:3}
   main{padding:1.25rem 1rem}
   .aviso{padding:.4rem 1rem}
   h1{font-size:1.9rem}
@@ -24,6 +26,7 @@
   .empilha,.empilha tbody,.empilha tr,.empilha td{display:block;width:auto!important}
   .empilha tr{border-bottom:2px solid var(--linha);padding:.4rem 0}
   .empilha td{border:0;padding:.2rem .8rem;text-align:left!important;white-space:normal!important}
+  .empilha td.so-impressao{display:none}
   .empilha td[data-rotulo]::before{content:attr(data-rotulo) ": ";color:var(--suave);font-weight:600}
 }
 @media (prefers-reduced-motion:no-preference){.barra i,#menu .trilho i{transition:width .4s,height .4s}}

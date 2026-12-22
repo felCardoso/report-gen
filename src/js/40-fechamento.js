@@ -38,10 +38,10 @@ App.blocos.fechamento = () => `<label for="email">Email de follow-up</label>
   <textarea id="email" readonly></textarea><div class="copia-impressa" id="email-impresso"></div>
   <p><small>O texto se atualiza com as decisões e as notas. As notas privadas não entram.</small></p>
   <div class="acoes">
-    <button type="button" class="botao primario" data-acao="copiar">Copiar email</button>
-    <button type="button" class="botao" data-acao="txt">Baixar email (TXT)</button>
-    <button type="button" class="botao" data-acao="json">Baixar registro (JSON)</button>
-    <button type="button" class="botao" data-acao="copiar-json">Copiar JSON para o chat</button>
+    <button type="button" class="botao primario" data-acao="copiar">${icone("copy")}Copiar email</button>
+    <button type="button" class="botao" data-acao="txt">${icone("download")}Baixar email (TXT)</button>
+    <button type="button" class="botao" data-acao="json">${icone("download")}Baixar registro (JSON)</button>
+    <button type="button" class="botao" data-acao="copiar-json">${icone("copy")}Copiar JSON para o chat</button>
   </div>`;
 
 App.desenharEmail = () => {

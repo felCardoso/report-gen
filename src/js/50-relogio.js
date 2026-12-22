@@ -31,7 +31,13 @@ App.atualizarRelogio = () => {
   $("#barra").setAttribute("aria-valuenow", Math.round(fracao * 100));
   $("#btn-ir").hidden = !t || p.i === App.atual;
   $("#btn-ir").dataset.ir = p.i;
-  $("#btn-iniciar").textContent = estado.relogio.desde ? "Pausar" : t ? "Continuar" : "Iniciar";
+  const acao = estado.relogio.desde ? "Pausar" : t ? "Continuar" : "Iniciar";
+  const iniciar = $("#btn-iniciar");
+  if (iniciar.getAttribute("aria-label") !== acao) {
+    iniciar.setAttribute("aria-label", acao);
+    iniciar.title = acao;
+    iniciar.innerHTML = icone(acao === "Pausar" ? "pause" : "play");
+  }
 
   let inicio = 0;
   $$("#menu button").forEach((botao, i) => {

@@ -40,143 +40,157 @@
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.55 var(--fonte-texto);display:grid;grid-template-columns:272px minmax(0,1fr)}
-h1,h2,h3{font-family:var(--fonte-titulo);line-height:1.15;margin:0 0 .6rem;font-weight:700;text-wrap:balance}
-h1{font-size:2.4rem}
-h2{font-size:1.7rem}
-h3{font-size:1.1rem}
-p{margin:0 0 .8rem;max-width:70ch}
+body{margin:0;background:var(--fundo);color:var(--texto);font:400 16px/1.6 var(--fonte-texto);display:grid;grid-template-columns:240px minmax(0,1fr)}
+h1,h2,h3{line-height:1.2;margin:0 0 1rem;text-wrap:balance}
+h1,h2{font-family:var(--fonte-titulo);font-weight:600;color:var(--acento)}
+h1{font-size:2rem}
+h2{font-size:1.5rem}
+h3{font-size:1.1rem;font-weight:650}
+p{margin:0 0 .8rem;max-width:68ch}
 [hidden]{display:none!important}
-:focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
-button{font:inherit;cursor:pointer}
-button:disabled{opacity:.45;cursor:default}
-.botao{background:var(--superficie);color:var(--texto);border:1px solid var(--linha);border-radius:6px;padding:.4rem .85rem;font-weight:550;min-height:40px}
+:focus-visible{outline:2px solid var(--destaque);outline-offset:2px}
+.icone{width:1.1em;height:1.1em;flex:none}
+button,summary{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+.botao{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;background:transparent;border:1px solid var(--linha);border-radius:8px;padding:.35rem .8rem;font-weight:500;min-height:40px}
 .botao:hover:not(:disabled){border-color:var(--destaque)}
 .botao.primario,.botao[aria-pressed="true"]{background:var(--acento);border-color:var(--acento);color:var(--acento-texto)}
-.link{background:none;border:0;padding:0;text-align:left;color:var(--acento);text-decoration:underline;font-weight:600}
-textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--superficie);border:1px solid var(--linha);border-radius:6px;padding:.6rem .75rem}
-textarea{min-height:5.5rem;resize:vertical}
-label{display:block;font-weight:600;margin:1rem 0 .3rem}
-.termo{border-bottom:2px dotted var(--destaque);cursor:help;position:relative}
-.termo>span{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:min(280px,70vw);background:var(--menu);color:var(--menu-texto);padding:.5rem .7rem;border-radius:6px;font-size:.85rem;font-weight:400;line-height:1.4;z-index:30;display:none}
+.botao.icone-so{width:40px;padding:0}
+.link{background:none;border:0;padding:0;text-align:left;color:var(--acento);text-decoration:underline;text-underline-offset:.2em;font-weight:500}
+textarea,input[type=text]{width:100%;font:inherit;color:inherit;background:var(--superficie);border:1px solid var(--linha);border-radius:8px;padding:.6rem .75rem;caret-color:var(--destaque)}
+textarea{min-height:4.5rem;resize:vertical}
+label{display:block;font-size:.875rem;font-weight:500;color:var(--suave);margin:1.25rem 0 .3rem}
+.termo{border-bottom:1px dotted var(--destaque);cursor:help;position:relative}
+.termo>span{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:min(280px,70vw);background:var(--texto);color:var(--fundo);padding:.5rem .7rem;border-radius:8px;font-size:.85rem;font-weight:400;line-height:1.4;z-index:30;display:none}
 .termo:hover>span,.termo:focus>span{display:block}
-::selection{background:var(--verde-claro);color:#0B2410}
-:root{accent-color:var(--destaque);scrollbar-color:var(--suave) transparent}
-textarea,input{caret-color:var(--destaque)}
-a,.link{text-underline-offset:.2em}
-kbd{font:600 .9em var(--fonte-texto);border:1px solid var(--linha);border-radius:4px;padding:0 .35em;background:var(--superficie)}
+::selection{background:var(--verde-claro);color:var(--tinta-verde)}
+:root{accent-color:var(--destaque);scrollbar-color:var(--linha) transparent}
+kbd{font:600 .9em var(--fonte-texto);border:1px solid var(--linha);border-radius:4px;padding:0 .35em}
 
-/* Menu lateral: régua de tempo. A altura de cada item é proporcional aos minutos. */
-.roteiro{background:var(--menu);color:var(--menu-texto);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.25rem 0 1rem;overflow:auto}
-.marca{font-family:var(--fonte-titulo);margin:0 1.25rem 1rem;font-weight:800;font-size:1.05rem}
+/* Menu lateral: a altura de cada item é proporcional aos minutos. */
+.roteiro{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:1.25rem 0;overflow:auto;border-right:1px solid var(--linha)}
+.marca{margin:0 1.25rem 1.25rem;font-weight:650;color:var(--acento)}
 #menu{flex:1;display:flex;flex-direction:column}
-#menu button{flex:var(--min) 0 auto;display:grid;grid-template-columns:6px 1fr auto;gap:.7rem;align-items:stretch;text-align:left;background:none;border:0;color:var(--menu-suave);padding:0 1.25rem 0 1rem;min-height:46px}
-#menu .trilho{background:var(--menu-trilho);position:relative;margin:2px 0;border-radius:3px;overflow:hidden}
-#menu .trilho i{position:absolute;inset:0 0 auto;height:0;background:var(--verde-claro)}
-#menu .nome,#menu .min{padding:.45rem 0;font-size:.95rem}
-#menu .min{font-variant-numeric:tabular-nums}
-#menu button:hover{color:var(--menu-texto);background:rgb(255 255 255/.1)}
-#menu button[aria-current="step"]{color:var(--tinta-verde);background:var(--verde-claro);font-weight:700}
-#menu button[aria-current="step"] .trilho{background:rgb(5 53 26/.25)}
-#menu button[aria-current="step"] .trilho i{background:var(--verde-escuro)}
-.roteiro :focus-visible{outline-color:var(--verde-claro);outline-offset:-3px}
-#menu button.previsto-agora:not([aria-current]) .nome{text-decoration:underline 3px var(--verde-claro);text-underline-offset:.35em}
+#menu button{flex:var(--min) 0 auto;display:grid;grid-template-columns:4px 1fr auto;gap:.75rem;align-items:stretch;text-align:left;background:none;border:0;color:var(--suave);padding:0 1.25rem 0 1rem;min-height:42px}
+#menu .trilho{position:relative;margin:2px 1px;background:var(--linha);border-radius:2px;overflow:hidden}
+#menu .trilho i{position:absolute;inset:0 0 auto;height:0;background:var(--acento)}
+#menu .nome,#menu .min{padding:.35rem 0;font-size:.9rem}
+#menu .min{font-variant-numeric:tabular-nums;font-size:.8rem;line-height:1.8}
+#menu button:hover{color:var(--texto)}
+#menu button[aria-current="step"]{color:var(--texto);font-weight:650}
+#menu button[aria-current="step"] .trilho{margin:2px 0;background:var(--verde-claro)}
+#menu button.previsto-agora:not([aria-current]) .nome{color:var(--acento);font-weight:650}
 
 .palco{display:flex;flex-direction:column;min-height:100vh;min-width:0}
-.topo{position:sticky;top:0;z-index:20;background:var(--superficie);border-bottom:3px solid var(--verde-claro);display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;padding:.7rem 2rem}
+.topo{position:sticky;top:0;z-index:20;background:var(--fundo);border-bottom:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:center;padding:.6rem 2.5rem}
 .relogio{display:flex;align-items:center;gap:.6rem}
-#tempo{font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;min-width:3.6ch}
+#tempo{font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums;line-height:1;min-width:3.4em}
 #tempo.estourou{color:var(--critico)}
-#total{color:var(--suave);font-size:.9rem;white-space:nowrap}
-.previsto{flex:1;min-width:180px;font-size:.9rem}
+#total{color:var(--suave);font-size:.85rem;white-space:nowrap}
+.previsto{flex:1;min-width:180px;font-size:.85rem;color:var(--suave)}
 .previsto-texto{display:flex;justify-content:space-between;gap:.75rem;margin-bottom:.3rem}
-.barra{height:8px;border-radius:4px;background:var(--barra-fundo);overflow:hidden}
+.barra{height:4px;border-radius:2px;background:var(--barra-fundo);overflow:hidden}
 .barra i{display:block;height:100%;width:0;background:var(--barra)}
-.modos{display:flex;gap:.5rem;flex-wrap:wrap}
-.aviso{margin:0;max-width:none;background:var(--atencao-fundo);color:var(--atencao);padding:.4rem 2rem;font-weight:600;font-size:.9rem}
+.modos{display:flex;gap:.5rem}
+#mais{position:fixed;inset:3.6rem 1rem auto auto;margin:0;padding:.4rem;width:260px;background:var(--superficie);color:var(--texto);border:1px solid var(--linha);border-radius:10px;box-shadow:0 8px 24px rgb(5 53 26/.12)}
+#mais button{display:flex;align-items:center;gap:.6rem;width:100%;min-height:40px;padding:0 .6rem;background:none;border:0;border-radius:6px;text-align:left}
+#mais button:hover{background:var(--privado-fundo)}
+.atalhos{font-size:.75rem;color:var(--suave);margin:.4rem .6rem .2rem;border-top:1px solid var(--linha);padding-top:.5rem}
+.aviso{margin:0;max-width:none;color:var(--atencao);padding:.5rem 2.5rem 0;font-size:.8rem}
 
-main{flex:1;width:100%;max-width:1080px;padding:2rem}
+main{flex:1;width:100%;max-width:880px;padding:2rem 2.5rem 3rem}
 .secao{display:none}
 .secao.ativa{display:block}
-.intro{font-size:1.1rem}
+.intro{font-size:1.05rem;margin-bottom:1.75rem}
 
-.rodape{border-top:1px solid var(--linha);padding:1rem 2rem;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
-.passos{display:flex;align-items:center;gap:.75rem}
-.notas-rodape{font-size:.8rem;color:var(--suave);max-width:60ch}
-.atalhos{margin:0 0 .35rem}
+.rodape{padding:1rem 2.5rem 1.5rem;border-top:1px solid var(--linha);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+.passos{display:flex;align-items:center;gap:.75rem;font-size:.9rem}
+.fontes{font-size:.75rem;color:var(--suave);max-width:52ch}
 
-#recado{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--menu);color:var(--menu-texto);padding:.6rem 1rem;border-radius:6px;z-index:50}
+#recado{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--texto);color:var(--fundo);padding:.6rem 1rem;border-radius:8px;z-index:50}
 #recado:empty{display:none}
 
-table{width:100%;border-collapse:collapse;background:var(--superficie);margin-bottom:1.25rem}
-th,td{text-align:left;padding:.65rem .8rem;border-bottom:1px solid var(--linha);vertical-align:top}
-th{font-size:.85rem;color:var(--suave);font-weight:600;border-bottom:2px solid var(--verde-escuro)}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;margin-bottom:1.25rem}
+th,td{text-align:left;padding:.75rem .75rem .75rem 0;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-size:.8rem;color:var(--suave);font-weight:500}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:1.5rem}
+td.realizado{font-weight:650}
+.so-impressao{display:none}
 
-.status{display:inline-block;padding:.1rem .55rem;border-radius:4px;font-size:.82rem;font-weight:700;white-space:nowrap}
-.status.ok,.status.concluido{background:var(--ok-fundo);color:var(--ok)}
-.status.atencao{background:var(--atencao-fundo);color:var(--atencao)}
-.status.critico{background:var(--critico-fundo);color:var(--critico)}
-.status.andamento,.status.nao_iniciado{background:var(--neutro-fundo);color:var(--neutro)}
+.status{display:inline-flex;align-items:center;gap:.3rem;font-size:.82rem;font-weight:500;white-space:nowrap}
+.status.ok,.status.concluido{color:var(--ok)}
+.status.atencao{color:var(--atencao)}
+.status.critico{color:var(--critico)}
+.status.andamento,.status.nao_iniciado{color:var(--neutro)}
 
-.alternar{display:flex;gap:.4rem;margin-bottom:1rem}
-.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:.9rem;margin-bottom:1.25rem}
-.indicador.ok strong{color:var(--acento)}
-.indicador{text-align:left;color:inherit;background:var(--superficie);border:2px solid var(--linha);border-radius:8px;padding:.85rem 1rem;display:flex;flex-direction:column;gap:.35rem}
-.indicador.atencao{border-color:#E09B00}.indicador.critico{border-color:#D0342C;background:color-mix(in srgb,var(--critico-fundo) 45%,var(--superficie))}
-.indicador:hover{border-color:var(--destaque)}
-.indicador strong{font-family:var(--fonte-titulo);white-space:nowrap;font-size:2rem;line-height:1.05;font-weight:700;font-variant-numeric:tabular-nums}
+.alternar{display:flex;gap:1rem;justify-content:flex-end}
+.alternar button{display:inline-flex;align-items:center;gap:.35rem;background:none;border:0;border-bottom:2px solid transparent;padding:.3rem 0;font-size:.85rem;color:var(--suave)}
+.alternar button[aria-pressed="true"]{color:var(--acento);border-bottom-color:var(--verde-claro);font-weight:600}
+.cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.5rem;margin:1rem 0}
+.indicador{text-align:left;background:none;border:0;border-top:1px solid var(--linha);padding:.75rem 0;display:flex;flex-direction:column;align-items:flex-start;gap:.25rem}
+.indicador strong{font-size:1.75rem;font-weight:650;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 .indicador small{color:var(--suave)}
 
-.decisao{background:var(--superficie);border:1px solid var(--linha);border-radius:10px;padding:1.4rem;margin-bottom:1.25rem}
-.decisao dl{margin:0}
-.decisao dt{font-weight:700;margin-top:.8rem}
-.decisao dd{margin:0;max-width:70ch}
-.decisao ol{margin:.2rem 0;padding-left:1.3rem}
-.recomendacao{background:var(--ok-fundo);border-radius:6px;padding:.7rem .9rem;margin-top:1rem;max-width:70ch}
-.escolhas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.decisao{padding:0 0 2rem;margin-bottom:2rem;border-bottom:1px solid var(--linha)}
+.decisao:last-of-type{border-bottom:0}
+.decisao h3{font-size:1.2rem}
+.contexto summary,.privado summary{display:inline-flex;align-items:center;gap:.35rem;list-style:none;font-size:.875rem;font-weight:500;padding:.5rem 0}
+.contexto summary::-webkit-details-marker,.privado summary::-webkit-details-marker{display:none}
+.contexto summary{color:var(--acento)}
+.contexto[open] summary .icone{rotate:180deg}
+.contexto dl{margin:0 0 .5rem}
+.contexto dt{font-size:.875rem;color:var(--suave);margin-top:.75rem}
+.contexto dd{margin:0;max-width:68ch}
+.contexto ol{margin:.2rem 0;padding-left:1.3rem}
+.escolhas{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
 
-.perguntas li{margin-bottom:.5rem;font-size:1.1rem;max-width:65ch}
-.agenda td:first-child{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;width:1%}
+.perguntas{padding-left:1.1rem}
+.perguntas li{margin-bottom:.5rem;max-width:65ch}
+.perguntas li::marker{color:var(--destaque)}
+.agenda td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap;width:1%;padding-right:1.5rem;color:var(--suave)}
+.agenda .link{text-decoration:none;color:var(--texto)}
+.agenda .link:hover{text-decoration:underline;color:var(--acento)}
 .lista-ceo li{margin-bottom:.5rem}
+.lista-ceo .link{vertical-align:middle;color:var(--suave)}
 .linha-add{display:flex;gap:.5rem;margin:.8rem 0}
 
-.privado{margin-top:2rem;background:var(--privado-fundo);border:1px dashed var(--suave);border-radius:8px;padding:.3rem 1rem 1rem}
-.privado summary{cursor:pointer;font-weight:600;padding:.5rem 0}
+.privado{margin-top:1.5rem}
+.privado summary{color:var(--suave)}
+.privado textarea{background:var(--privado-fundo)}
 body.apresentacao .privado{display:none}
 
 .acoes{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
-#email{min-height:22rem;font-size:.95rem}
+#email{min-height:22rem;font-size:.9rem}
 
-dialog{width:min(560px,94vw);border:1px solid var(--linha);border-radius:12px;background:var(--superficie);color:var(--texto);padding:1.4rem}
-dialog::backdrop{background:rgb(15 20 25/.6)}
-.historico{display:flex;align-items:flex-end;gap:.5rem;height:150px;margin:1rem 0}
+dialog{width:min(560px,94vw);border:1px solid var(--linha);border-radius:12px;background:var(--superficie);color:var(--texto);padding:1.5rem}
+dialog::backdrop{background:rgb(15 20 25/.5)}
+.historico{display:flex;align-items:flex-end;gap:.75rem;height:150px;margin:1rem 0}
 .historico div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.75rem;gap:.2rem}
-.historico i{width:100%;background:var(--barra);border-radius:3px 3px 0 0}
+.historico i{width:100%;max-width:36px;background:var(--barra);border-radius:3px 3px 0 0}
 
 .copia-impressa{display:none}
-h2{color:var(--acento)}
-h1{color:var(--acento)}
 
 @media screen and (max-width:860px){
   body{display:block}
   .termo>span{position:fixed;left:1rem;right:1rem;bottom:1rem;width:auto;max-width:none}
-  .relogio{flex-wrap:wrap}
   .previsto{flex:1 1 100%;min-width:0}
-  .roteiro{position:static;height:auto;padding:.75rem 0 .25rem}
+  .roteiro{position:static;height:auto;padding:.75rem 0 .25rem;border-right:0;border-bottom:1px solid var(--linha)}
+  .marca{margin-bottom:.5rem}
   #menu{flex-direction:row;overflow-x:auto}
   #menu button{flex:0 0 auto;grid-template-columns:auto auto;grid-template-rows:5px auto;gap:0 .4rem;padding:0 .6rem}
-  #menu .trilho{grid-column:1/-1;margin:0}
+  #menu .trilho,#menu button[aria-current="step"] .trilho{grid-column:1/-1;margin:0}
   #menu .trilho i{height:100%!important;width:var(--feito,0%)}
   .topo{position:static;padding:.6rem 1rem;gap:.5rem}
-  .relogio{width:100%}
-  .relogio #btn-iniciar{margin-left:auto}
-  .modos{width:100%;flex-wrap:nowrap}
-  .modos .botao{flex:1;padding:.35rem .4rem;font-size:.9rem}
+  .modos{flex-wrap:nowrap}
+  .modos #btn-apresentar{width:40px;padding:0;font-size:0;gap:0}
+  .modos #btn-apresentar .icone{width:18px;height:18px}
+  .relogio{flex:1}
+  #mais{inset:auto 1rem 4.5rem 1rem;width:auto}
   .rodape{display:contents}
   .passos{position:sticky;bottom:0;z-index:20;justify-content:space-between;background:var(--superficie);border-top:1px solid var(--linha);padding:.6rem 1rem}
   .notas-rodape{padding:1rem}
   .atalhos{display:none}
+  .previsto{order:3}
   main{padding:1.25rem 1rem}
   .aviso{padding:.4rem 1rem}
   h1{font-size:1.9rem}
@@ -184,6 +198,7 @@ h1{color:var(--acento)}
   .empilha,.empilha tbody,.empilha tr,.empilha td{display:block;width:auto!important}
   .empilha tr{border-bottom:2px solid var(--linha);padding:.4rem 0}
   .empilha td{border:0;padding:.2rem .8rem;text-align:left!important;white-space:normal!important}
+  .empilha td.so-impressao{display:none}
   .empilha td[data-rotulo]::before{content:attr(data-rotulo) ": ";color:var(--suave);font-weight:600}
 }
 @media (prefers-reduced-motion:no-preference){.barra i,#menu .trilho i{transition:width .4s,height .4s}}
@@ -194,8 +209,10 @@ h1{color:var(--acento)}
   @page{margin:14mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{display:block;font-size:11pt}
-  .atalhos,.roteiro,.topo,.rodape .passos,.privado,.alternar,.linha-add,.acoes,textarea,dialog,#recado,button.link,.vista-cartoes,.so-tela{display:none!important}
+  #mais,.roteiro,.topo,.rodape .passos,.privado,.alternar,.linha-add,.acoes,textarea,dialog,#recado,button.link,.vista-cartoes,.so-tela{display:none!important}
   .palco{min-height:0;display:block}
+  th.so-impressao,td.so-impressao{display:table-cell!important}
+  .contexto summary{display:none}
   main{padding:0;max-width:none}
   .secao{display:block!important;margin-bottom:1.5rem}
   .vista-tabela{display:table!important}
@@ -221,17 +238,21 @@ h1{color:var(--acento)}
     <div class="relogio">
       <output id="tempo">00:00</output>
       <span id="total"></span>
-      <button type="button" id="btn-iniciar" class="botao primario">Iniciar</button>
-      <button type="button" id="btn-zerar" class="botao">Zerar</button>
+      <button type="button" id="btn-iniciar" class="botao icone-so"></button>
     </div>
     <div class="previsto">
       <div class="previsto-texto"><span id="previsto"></span><button type="button" id="btn-ir" class="link" hidden>Ir para este bloco</button></div>
       <div class="barra" role="progressbar" aria-label="Tempo do bloco previsto" aria-valuemin="0" aria-valuemax="100" id="barra"><i></i></div>
     </div>
     <div class="modos">
-      <button type="button" id="btn-apresentar" class="botao" aria-pressed="false" title="Modo apresentação. Atalho: P">Apresentar</button>
-      <button type="button" id="btn-tema" class="botao">Tema</button>
-      <button type="button" id="btn-imprimir" class="botao">PDF</button>
+      <button type="button" id="btn-apresentar" class="botao" aria-pressed="false" title="Modo apresentação. Atalho: P"><span data-icone="presentation"></span>Apresentar</button>
+      <button type="button" id="btn-mais" class="botao icone-so" popovertarget="mais" aria-label="Mais opções" title="Mais opções"><span data-icone="ellipsis"></span></button>
+    </div>
+    <div id="mais" popover>
+      <button type="button" id="btn-zerar"><span data-icone="rotate-ccw"></span>Zerar cronômetro</button>
+      <button type="button" id="btn-tema"></button>
+      <button type="button" id="btn-imprimir"><span data-icone="printer"></span>Imprimir / PDF</button>
+      <p class="atalhos">Atalhos: <kbd>←</kbd> <kbd>→</kbd> mudam de seção, <kbd>P</kbd> apresentação, <kbd>Esc</kbd> fecha.</p>
     </div>
   </header>
 
@@ -240,19 +261,18 @@ h1{color:var(--acento)}
 
   <footer class="rodape">
     <div class="passos">
-      <button type="button" id="btn-anterior" class="botao">Anterior</button>
+      <button type="button" id="btn-anterior" class="botao"><span data-icone="chevron-left"></span>Anterior</button>
       <span id="posicao"></span>
-      <button type="button" id="btn-proximo" class="botao primario">Próximo</button>
+      <button type="button" id="btn-proximo" class="botao">Próximo<span data-icone="chevron-right"></span></button>
     </div>
-    <div class="notas-rodape"><p class="atalhos">Atalhos: <kbd>←</kbd> <kbd>→</kbd> mudam de seção, <kbd>P</kbd> apresentação, <kbd>Esc</kbd> fecha o detalhe.</p>
-    <div class="fontes" id="fontes"></div></div>
+    <div class="fontes" id="fontes"></div>
   </footer>
 </div>
 
 <dialog id="detalhe" aria-labelledby="detalhe-titulo"></dialog>
 <div id="recado" role="status" aria-live="polite"></div>
 
-<script type="application/json" id="DATA">{"reuniao": {"id": "1a1-exemplo", "titulo": "1:1 de liderança", "data": "2027-01-12", "hora_inicio": "14:00", "participantes": {"lider": "Nome do líder", "superior": "Nome do líder do líder"}, "exemplo": true}, "blocos": [{"tipo": "abertura", "titulo": "Abertura", "minutos": 2, "texto": "Objetivo: **decidir o que está parado** e alinhar as prioridades do mês.\n", "id": "abertura"}, {"tipo": "checkin", "titulo": "Check-in", "minutos": 5, "perguntas": ["Como você está neste mês?", "O que mais consome a sua energia agora?", "Onde você precisa de apoio?"], "id": "checkin"}, {"tipo": "indicadores", "titulo": "Indicadores chave", "minutos": 12, "texto": "O prazo médio está em **6,8 dias** para uma meta de 5 dias.\nOs números vêm do [contrato de gestão|Acordo que define as metas da área e como medir cada uma.].\n", "id": "indicadores"}, {"tipo": "deliberacoes", "titulo": "Deliberações", "minutos": 15, "decisoes": [{"id": "dec01", "titulo": "Priorizar a redução do prazo de atendimento", "contexto": "O prazo médio está em 6,8 dias. A meta é 5 dias.", "por_que_agora": "O indicador está **crítico** e pesa na avaliação do ciclo.", "opcoes": ["Manter o plano atual e acompanhar por mais um mês.", "Realocar uma pessoa para a fila crítica por 60 dias.", "Contratar apoio temporário."], "recomendacao": "Realocar uma pessoa por 60 dias e rever o resultado no próximo ciclo."}, {"id": "dec02", "titulo": "Revisar a meta de execução do orçamento", "contexto": "A execução está em 81% contra 95% previstos.", "por_que_agora": "A janela de revisão do contrato fecha neste trimestre.", "opcoes": ["Manter a meta.", "Propor nova meta com justificativa formal."], "recomendacao": "Manter a meta e apresentar um plano de recuperação."}], "id": "deliberacoes"}, {"tipo": "atualizacoes", "titulo": "Atualizações rápidas", "minutos": 4, "itens": [{"tema": "Projeto de automação", "onde_estamos": "Piloto em andamento com uma equipe.", "proximo_passo": "Avaliar o resultado em duas semanas."}, {"tema": "Vaga em aberto", "onde_estamos": "Entrevistas em andamento.", "proximo_passo": "Escolher a pessoa finalista."}, {"tema": "Satisfação", "onde_estamos": "Resultado de 82% no período.", "proximo_passo": "Ler os comentários e definir duas ações."}], "id": "atualizacoes"}, {"tipo": "ceo", "titulo": "Lista para o CEO", "minutos": 2, "texto": "Entram aqui os itens fixos e as decisões marcadas como **Levar ao CEO**.", "itens": ["Risco de não cumprir a meta de prazo no ciclo."], "id": "ceo"}, {"tipo": "pdi", "titulo": "PDI e feedback", "minutos": 4, "acoes": [{"acao": "Conduzir a apresentação trimestral", "competencia": "Comunicação executiva", "prazo": "mar/2027", "status": "andamento"}, {"acao": "Delegar a rotina de indicadores", "competencia": "Desenvolvimento do time", "prazo": "fev/2027", "status": "atencao"}, {"acao": "Concluir o curso de gestão de projetos", "competencia": "Gestão", "prazo": "dez/2026", "status": "concluido"}], "perguntas": ["O que devo fazer mais, menos ou diferente?", "Qual competência vai pesar mais no próximo ciclo?", "Que oportunidade de exposição você vê para os próximos seis meses?"], "rascunho": "Objetivo de desenvolvimento:\nCompetência foco:\nAções (o quê, até quando):\nApoio necessário:\nComo medir o avanço:\n", "id": "pdi"}, {"tipo": "fechamento", "titulo": "Fechamento", "minutos": 1, "texto": "Revise o email, copie e baixe o registro da reunião.", "id": "fechamento"}], "indicadores": [{"id": "ind01", "nome": "Entregas no prazo", "unidade": "%", "meta": 90, "realizado": 92, "anterior": 88, "sentido": "maior", "status": "ok", "referencia": "dez/2026", "fonte": "Sistema de projetos (exemplo)", "analise": "Meta cumprida no período.", "texto": {"meta": "90%", "realizado": "92%", "anterior": "88%"}, "historico": [{"periodo": "ago/2026", "valor": 84, "texto": "84%"}, {"periodo": "set/2026", "valor": 86, "texto": "86%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 88, "texto": "88%"}, {"periodo": "dez/2026", "valor": 92, "texto": "92%"}]}, {"id": "ind02", "nome": "Prazo médio de atendimento", "unidade": "dias", "meta": 5, "realizado": 6.8, "anterior": 6.1, "sentido": "menor", "status": "critico", "referencia": "dez/2026", "fonte": "Sistema de chamados (exemplo)", "analise": "A fila crítica cresceu.", "texto": {"meta": "5 dias", "realizado": "6,8 dias", "anterior": "6,1 dias"}, "historico": [{"periodo": "ago/2026", "valor": 5.4, "texto": "5,4 dias"}, {"periodo": "set/2026", "valor": 5.6, "texto": "5,6 dias"}, {"periodo": "out/2026", "valor": 5.9, "texto": "5,9 dias"}, {"periodo": "nov/2026", "valor": 6.1, "texto": "6,1 dias"}, {"periodo": "dez/2026", "valor": 6.8, "texto": "6,8 dias"}]}, {"id": "ind03", "nome": "Satisfação do cliente interno", "unidade": "%", "meta": 85, "realizado": 82, "anterior": 84, "sentido": "maior", "status": "atencao", "referencia": "4º tri/2026", "fonte": "Pesquisa interna (exemplo)", "analise": "Queda leve em relação ao período anterior.", "texto": {"meta": "85%", "realizado": "82%", "anterior": "84%"}, "historico": [{"periodo": "ago/2026", "valor": 86, "texto": "86%"}, {"periodo": "set/2026", "valor": 85, "texto": "85%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 84, "texto": "84%"}, {"periodo": "dez/2026", "valor": 82, "texto": "82%"}]}, {"id": "ind04", "nome": "Execução do orçamento", "unidade": "%", "meta": 95, "realizado": 81, "anterior": 74, "sentido": "maior", "status": "critico", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Duas compras foram adiadas.", "texto": {"meta": "95%", "realizado": "81%", "anterior": "74%"}, "historico": [{"periodo": "ago/2026", "valor": 40, "texto": "40%"}, {"periodo": "set/2026", "valor": 52, "texto": "52%"}, {"periodo": "out/2026", "valor": 63, "texto": "63%"}, {"periodo": "nov/2026", "valor": 74, "texto": "74%"}, {"periodo": "dez/2026", "valor": 81, "texto": "81%"}]}, {"id": "ind05", "nome": "Custo por atendimento", "unidade": "R$", "meta": 42, "realizado": 39.5, "anterior": 41.2, "sentido": "menor", "status": "ok", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Redução com a automação.", "texto": {"meta": "R$ 42,00", "realizado": "R$ 39,50", "anterior": "R$ 41,20"}, "historico": [{"periodo": "ago/2026", "valor": 44, "texto": "R$ 44,00"}, {"periodo": "set/2026", "valor": 43.1, "texto": "R$ 43,10"}, {"periodo": "out/2026", "valor": 42, "texto": "R$ 42,00"}, {"periodo": "nov/2026", "valor": 41.2, "texto": "R$ 41,20"}, {"periodo": "dez/2026", "valor": 39.5, "texto": "R$ 39,50"}]}], "gerado_em": "22/12/2026 19:32"}</script>
+<script type="application/json" id="DATA">{"reuniao": {"id": "1a1-exemplo", "titulo": "1:1 de liderança", "data": "2027-01-12", "hora_inicio": "14:00", "participantes": {"lider": "Nome do líder", "superior": "Nome do líder do líder"}, "exemplo": true}, "blocos": [{"tipo": "abertura", "titulo": "Abertura", "minutos": 2, "texto": "Objetivo: **decidir o que está parado** e alinhar as prioridades do mês.\n", "id": "abertura"}, {"tipo": "checkin", "titulo": "Check-in", "minutos": 5, "perguntas": ["Como você está neste mês?", "O que mais consome a sua energia agora?", "Onde você precisa de apoio?"], "id": "checkin"}, {"tipo": "indicadores", "titulo": "Indicadores chave", "minutos": 12, "texto": "O prazo médio está em **6,8 dias** para uma meta de 5 dias.\nOs números vêm do [contrato de gestão|Acordo que define as metas da área e como medir cada uma.].\n", "id": "indicadores"}, {"tipo": "deliberacoes", "titulo": "Deliberações", "minutos": 15, "decisoes": [{"id": "dec01", "titulo": "Priorizar a redução do prazo de atendimento", "contexto": "O prazo médio está em 6,8 dias. A meta é 5 dias.", "por_que_agora": "O indicador está **crítico** e pesa na avaliação do ciclo.", "opcoes": ["Manter o plano atual e acompanhar por mais um mês.", "Realocar uma pessoa para a fila crítica por 60 dias.", "Contratar apoio temporário."], "recomendacao": "Realocar uma pessoa por 60 dias e rever o resultado no próximo ciclo."}, {"id": "dec02", "titulo": "Revisar a meta de execução do orçamento", "contexto": "A execução está em 81% contra 95% previstos.", "por_que_agora": "A janela de revisão do contrato fecha neste trimestre.", "opcoes": ["Manter a meta.", "Propor nova meta com justificativa formal."], "recomendacao": "Manter a meta e apresentar um plano de recuperação."}], "id": "deliberacoes"}, {"tipo": "atualizacoes", "titulo": "Atualizações rápidas", "minutos": 4, "itens": [{"tema": "Projeto de automação", "onde_estamos": "Piloto em andamento com uma equipe.", "proximo_passo": "Avaliar o resultado em duas semanas."}, {"tema": "Vaga em aberto", "onde_estamos": "Entrevistas em andamento.", "proximo_passo": "Escolher a pessoa finalista."}, {"tema": "Satisfação", "onde_estamos": "Resultado de 82% no período.", "proximo_passo": "Ler os comentários e definir duas ações."}], "id": "atualizacoes"}, {"tipo": "ceo", "titulo": "Lista para o CEO", "minutos": 2, "texto": "Entram aqui os itens fixos e as decisões marcadas como **Levar ao CEO**.", "itens": ["Risco de não cumprir a meta de prazo no ciclo."], "id": "ceo"}, {"tipo": "pdi", "titulo": "PDI e feedback", "minutos": 4, "acoes": [{"acao": "Conduzir a apresentação trimestral", "competencia": "Comunicação executiva", "prazo": "mar/2027", "status": "andamento"}, {"acao": "Delegar a rotina de indicadores", "competencia": "Desenvolvimento do time", "prazo": "fev/2027", "status": "atencao"}, {"acao": "Concluir o curso de gestão de projetos", "competencia": "Gestão", "prazo": "dez/2026", "status": "concluido"}], "perguntas": ["O que devo fazer mais, menos ou diferente?", "Qual competência vai pesar mais no próximo ciclo?", "Que oportunidade de exposição você vê para os próximos seis meses?"], "rascunho": "Objetivo de desenvolvimento:\nCompetência foco:\nAções (o quê, até quando):\nApoio necessário:\nComo medir o avanço:\n", "id": "pdi"}, {"tipo": "fechamento", "titulo": "Fechamento", "minutos": 1, "texto": "Revise o email, copie e baixe o registro da reunião.", "id": "fechamento"}], "indicadores": [{"id": "ind01", "nome": "Entregas no prazo", "unidade": "%", "meta": 90, "realizado": 92, "anterior": 88, "sentido": "maior", "status": "ok", "referencia": "dez/2026", "fonte": "Sistema de projetos (exemplo)", "analise": "Meta cumprida no período.", "texto": {"meta": "90%", "realizado": "92%", "anterior": "88%"}, "historico": [{"periodo": "ago/2026", "valor": 84, "texto": "84%"}, {"periodo": "set/2026", "valor": 86, "texto": "86%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 88, "texto": "88%"}, {"periodo": "dez/2026", "valor": 92, "texto": "92%"}]}, {"id": "ind02", "nome": "Prazo médio de atendimento", "unidade": "dias", "meta": 5, "realizado": 6.8, "anterior": 6.1, "sentido": "menor", "status": "critico", "referencia": "dez/2026", "fonte": "Sistema de chamados (exemplo)", "analise": "A fila crítica cresceu.", "texto": {"meta": "5 dias", "realizado": "6,8 dias", "anterior": "6,1 dias"}, "historico": [{"periodo": "ago/2026", "valor": 5.4, "texto": "5,4 dias"}, {"periodo": "set/2026", "valor": 5.6, "texto": "5,6 dias"}, {"periodo": "out/2026", "valor": 5.9, "texto": "5,9 dias"}, {"periodo": "nov/2026", "valor": 6.1, "texto": "6,1 dias"}, {"periodo": "dez/2026", "valor": 6.8, "texto": "6,8 dias"}]}, {"id": "ind03", "nome": "Satisfação do cliente interno", "unidade": "%", "meta": 85, "realizado": 82, "anterior": 84, "sentido": "maior", "status": "atencao", "referencia": "4º tri/2026", "fonte": "Pesquisa interna (exemplo)", "analise": "Queda leve em relação ao período anterior.", "texto": {"meta": "85%", "realizado": "82%", "anterior": "84%"}, "historico": [{"periodo": "ago/2026", "valor": 86, "texto": "86%"}, {"periodo": "set/2026", "valor": 85, "texto": "85%"}, {"periodo": "out/2026", "valor": 85, "texto": "85%"}, {"periodo": "nov/2026", "valor": 84, "texto": "84%"}, {"periodo": "dez/2026", "valor": 82, "texto": "82%"}]}, {"id": "ind04", "nome": "Execução do orçamento", "unidade": "%", "meta": 95, "realizado": 81, "anterior": 74, "sentido": "maior", "status": "critico", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Duas compras foram adiadas.", "texto": {"meta": "95%", "realizado": "81%", "anterior": "74%"}, "historico": [{"periodo": "ago/2026", "valor": 40, "texto": "40%"}, {"periodo": "set/2026", "valor": 52, "texto": "52%"}, {"periodo": "out/2026", "valor": 63, "texto": "63%"}, {"periodo": "nov/2026", "valor": 74, "texto": "74%"}, {"periodo": "dez/2026", "valor": 81, "texto": "81%"}]}, {"id": "ind05", "nome": "Custo por atendimento", "unidade": "R$", "meta": 42, "realizado": 39.5, "anterior": 41.2, "sentido": "menor", "status": "ok", "referencia": "dez/2026", "fonte": "Controladoria (exemplo)", "analise": "Redução com a automação.", "texto": {"meta": "R$ 42,00", "realizado": "R$ 39,50", "anterior": "R$ 41,20"}, "historico": [{"periodo": "ago/2026", "valor": 44, "texto": "R$ 44,00"}, {"periodo": "set/2026", "valor": 43.1, "texto": "R$ 43,10"}, {"periodo": "out/2026", "valor": 42, "texto": "R$ 42,00"}, {"periodo": "nov/2026", "valor": 41.2, "texto": "R$ 41,20"}, {"periodo": "dez/2026", "valor": 39.5, "texto": "R$ 39,50"}]}], "gerado_em": "22/12/2026 19:38"}</script>
 <script>
 "use strict";
 /* Base: dados, estado salvo no navegador e funções de texto. */
@@ -263,7 +283,7 @@ const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
 const $$ = (seletor, raiz = document) => [...raiz.querySelectorAll(seletor)];
 
 const CHAVE = "painel-1a1:" + DATA.reuniao.id + ":" + DATA.reuniao.data;
-const PADRAO = { campos: {}, privadas: {}, decisoes: {}, ceo: [], relogio: { acumulado: 0, desde: null }, tema: null, apresentacao: false, vista: "cartoes" };
+const PADRAO = { campos: {}, privadas: {}, decisoes: {}, ceo: [], relogio: { acumulado: 0, desde: null }, tema: null, apresentacao: false, vista: "tabela" };
 let estado = structuredClone(PADRAO);
 try {
   Object.assign(estado, JSON.parse(localStorage.getItem(CHAVE)) || {});
@@ -311,6 +331,32 @@ function valorCampo(chave, inicial = "") {
   return (estado.campos[chave] ?? inicial).trim();
 }
 
+/* Ícones Lucide (lucide.dev), licença ISC em src/LICENSE-lucide.txt. */
+const ICONES = {
+ "play": "<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />",
+ "pause": "<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /> <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />",
+ "presentation": "<path d=\"M2 3h20\" /> <path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\" /> <path d=\"m7 21 5-5 5 5\" />",
+ "ellipsis": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />",
+ "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />",
+ "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.93 4.93 1.41 1.41\" /> <path d=\"m17.66 17.66 1.41 1.41\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.34 17.66-1.41 1.41\" /> <path d=\"m19.07 4.93-1.41 1.41\" />",
+ "moon": "<path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />",
+ "printer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\" /> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\" /> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\" />",
+ "chevron-left": "<path d=\"m15 18-6-6 6-6\" />",
+ "chevron-right": "<path d=\"m9 18 6-6-6-6\" />",
+ "chevron-down": "<path d=\"m6 9 6 6 6-6\" />",
+ "copy": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" />",
+ "download": "<path d=\"M12 15V3\" /> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <path d=\"m7 10 5 5 5-5\" />",
+ "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" /> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />",
+ "plus": "<path d=\"M5 12h14\" /> <path d=\"M12 5v14\" />",
+ "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />",
+ "circle-check": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m16 9-5.5 5.5L8 12\" />",
+ "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" />",
+ "circle-x": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"m15 9-6 6\" /> <path d=\"m9 9 6 6\" />",
+ "list": "<path d=\"M3 5h.01\" /> <path d=\"M3 12h.01\" /> <path d=\"M3 19h.01\" /> <path d=\"M8 5h13\" /> <path d=\"M8 12h13\" /> <path d=\"M8 19h13\" />",
+ "layout-grid": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\" /> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\" />"
+};
+const icone = n => `<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONES[n]}</svg>`;
+
 /* Abertura, check-in, atualizações e PDI. Cada função devolve o HTML do bloco. */
 function horarios() {
   const [h, m] = String(DATA.reuniao.hora_inicio).split(":").map(Number);
@@ -350,24 +396,25 @@ App.blocos.pdi = b => `<table class="empilha"><thead><tr><th>Ação</th><th>Comp
 
 /* Indicadores do contrato de gestão: cartões, tabela e detalhe. */
 const STATUS_IND = { ok: "Na meta", atencao: "Atenção", critico: "Crítico" };
-const selo = i => `<span class="status ${i.status}">${STATUS_IND[i.status]}</span>`;
+const ICONE_STATUS = { ok: "circle-check", atencao: "triangle-alert", critico: "circle-x" };
+const selo = i => `<span class="status ${i.status}">${icone(ICONE_STATUS[i.status])}${STATUS_IND[i.status]}</span>`;
 
 App.blocos.indicadores = () => {
   const cartoes = estado.vista === "cartoes";
   return `<div class="alternar" role="group" aria-label="Forma de ver">
-      <button type="button" class="botao" data-vista="cartoes" aria-pressed="${cartoes}">Cartões</button>
-      <button type="button" class="botao" data-vista="tabela" aria-pressed="${!cartoes}">Tabela</button>
+      <button type="button" data-vista="tabela" aria-pressed="${!cartoes}">${icone("list")}Lista</button>
+      <button type="button" data-vista="cartoes" aria-pressed="${cartoes}">${icone("layout-grid")}Cartões</button>
     </div>
     <div class="cartoes vista-cartoes" ${cartoes ? "" : "hidden"}>
-    ${DATA.indicadores.map(i => `<button type="button" class="indicador ${i.status}" data-indicador="${esc(i.id)}">
+    ${DATA.indicadores.map(i => `<button type="button" class="indicador" data-indicador="${esc(i.id)}">
       <span>${esc(i.nome)}</span><strong>${esc(i.texto.realizado)}</strong>
-      <small>Meta: ${esc(i.texto.meta)}. Anterior: ${esc(i.texto.anterior)}</small><span>${selo(i)}</span></button>`).join("")}
+      <small>Meta ${esc(i.texto.meta)}</small>${selo(i)}</button>`).join("")}
     </div>
     <table class="vista-tabela empilha" ${cartoes ? "hidden" : ""}><thead><tr>
-      <th>Indicador</th><th class="num">Meta</th><th class="num">Realizado</th><th class="num">Anterior</th><th>Status</th><th>Análise</th></tr></thead><tbody>
+      <th>Indicador</th><th class="num">Realizado</th><th class="num">Meta</th><th class="num so-impressao">Anterior</th><th>Status</th><th class="so-impressao">Análise</th></tr></thead><tbody>
     ${DATA.indicadores.map(i => `<tr><td><button type="button" class="link so-tela" data-indicador="${esc(i.id)}">${esc(i.nome)}</button><span class="copia-impressa">${esc(i.nome)}</span></td>
-      <td class="num" data-rotulo="Meta">${esc(i.texto.meta)}</td><td class="num" data-rotulo="Realizado">${esc(i.texto.realizado)}</td>
-      <td class="num" data-rotulo="Anterior">${esc(i.texto.anterior)}</td><td>${selo(i)}</td><td data-rotulo="Análise">${rico(i.analise)}</td></tr>`).join("")}
+      <td class="num realizado" data-rotulo="Realizado">${esc(i.texto.realizado)}</td><td class="num" data-rotulo="Meta">${esc(i.texto.meta)}</td>
+      <td class="num so-impressao" data-rotulo="Anterior">${esc(i.texto.anterior)}</td><td>${selo(i)}</td><td class="so-impressao" data-rotulo="Análise">${rico(i.analise)}</td></tr>`).join("")}
     </tbody></table>
     ${campo("indicadores", "Anotações sobre os indicadores")}`;
 };
@@ -378,7 +425,7 @@ App.abrirDetalhe = id => {
   const maximo = Math.max(...i.historico.map(h => Math.abs(h.valor)), 1);
   const d = $("#detalhe");
   d.innerHTML = `<h2 id="detalhe-titulo">${esc(i.nome)}</h2>
-    <p>${selo(i)} Realizado <strong>${esc(i.texto.realizado)}</strong>, meta ${esc(i.texto.meta)}. ${i.sentido === "maior" ? "Quanto maior, melhor." : "Quanto menor, melhor."}</p>
+    <p>${selo(i)} Realizado <strong>${esc(i.texto.realizado)}</strong>, meta ${esc(i.texto.meta)}, anterior ${esc(i.texto.anterior)}. ${i.sentido === "maior" ? "Quanto maior, melhor." : "Quanto menor, melhor."}</p>
     ${i.historico.length ? `<div class="historico">${i.historico.map(h =>
       `<div><span>${esc(h.texto)}</span><i style="height:${(Math.abs(h.valor) / maximo) * 70}%"></i><span>${esc(h.periodo)}</span></div>`).join("")}</div>` : ""}
     <p>${rico(i.analise)}</p>
@@ -393,9 +440,10 @@ const todasDecisoes = () => DATA.blocos.flatMap(b => b.decisoes || []);
 
 App.blocos.deliberacoes = b => (b.decisoes || []).map(d => `<article class="decisao">
   <h3>${rico(d.titulo)}</h3>
-  <dl><dt>Contexto</dt><dd>${rico(d.contexto)}</dd><dt>Por que agora</dt><dd>${rico(d.por_que_agora)}</dd>
-    <dt>Opções</dt><dd><ol>${(d.opcoes || []).map(o => `<li>${rico(o)}</li>`).join("")}</ol></dd></dl>
-  <div class="recomendacao"><strong>Recomendação.</strong> ${rico(d.recomendacao)}</div>
+  <p class="recomendacao"><strong>Recomendação:</strong> ${rico(d.recomendacao)}</p>
+  <details class="contexto"><summary>${icone("chevron-down")}Contexto e opções</summary>
+    <dl><dt>Contexto</dt><dd>${rico(d.contexto)}</dd><dt>Por que agora</dt><dd>${rico(d.por_que_agora)}</dd>
+      <dt>Opções</dt><dd><ol>${(d.opcoes || []).map(o => `<li>${rico(o)}</li>`).join("")}</ol></dd></dl></details>
   <div class="escolhas" role="group" aria-label="Decisão">
     ${Object.entries(ESCOLHAS).map(([k, v]) => `<button type="button" class="botao" data-decisao="${esc(d.id)}" data-escolha="${k}" aria-pressed="${estado.decisoes[d.id] === k}">${v}</button>`).join("")}
   </div>
@@ -413,14 +461,14 @@ function listaCEO() {
 
 App.blocos.ceo = () => `<div id="itens-ceo"></div>
   <form class="linha-add" id="form-ceo"><input type="text" id="novo-ceo" aria-label="Novo item para o CEO" placeholder="Novo item para o CEO">
-  <button class="botao primario">Adicionar</button></form>`;
+  <button class="botao">${icone("plus")}Adicionar</button></form>`;
 
 App.desenharCEO = () => {
   const alvo = $("#itens-ceo");
   if (!alvo) return;
   const itens = listaCEO();
   alvo.innerHTML = itens.length
-    ? `<ul class="lista-ceo">${itens.map(i => `<li>${esc(i.texto)}${i.indice === undefined ? "" : ` <button type="button" class="link" data-remover-ceo="${i.indice}">Remover</button>`}</li>`).join("")}</ul>`
+    ? `<ul class="lista-ceo">${itens.map(i => `<li>${esc(i.texto)}${i.indice === undefined ? "" : ` <button type="button" class="link" data-remover-ceo="${i.indice}" aria-label="Remover ${esc(i.texto)}">${icone("x")}</button>`}</li>`).join("")}</ul>`
     : "<p>Nenhum item. Marque uma decisão como “Levar ao CEO” ou adicione um item abaixo.</p>";
 };
 
@@ -464,10 +512,10 @@ App.blocos.fechamento = () => `<label for="email">Email de follow-up</label>
   <textarea id="email" readonly></textarea><div class="copia-impressa" id="email-impresso"></div>
   <p><small>O texto se atualiza com as decisões e as notas. As notas privadas não entram.</small></p>
   <div class="acoes">
-    <button type="button" class="botao primario" data-acao="copiar">Copiar email</button>
-    <button type="button" class="botao" data-acao="txt">Baixar email (TXT)</button>
-    <button type="button" class="botao" data-acao="json">Baixar registro (JSON)</button>
-    <button type="button" class="botao" data-acao="copiar-json">Copiar JSON para o chat</button>
+    <button type="button" class="botao primario" data-acao="copiar">${icone("copy")}Copiar email</button>
+    <button type="button" class="botao" data-acao="txt">${icone("download")}Baixar email (TXT)</button>
+    <button type="button" class="botao" data-acao="json">${icone("download")}Baixar registro (JSON)</button>
+    <button type="button" class="botao" data-acao="copiar-json">${icone("copy")}Copiar JSON para o chat</button>
   </div>`;
 
 App.desenharEmail = () => {
@@ -539,7 +587,13 @@ App.atualizarRelogio = () => {
   $("#barra").setAttribute("aria-valuenow", Math.round(fracao * 100));
   $("#btn-ir").hidden = !t || p.i === App.atual;
   $("#btn-ir").dataset.ir = p.i;
-  $("#btn-iniciar").textContent = estado.relogio.desde ? "Pausar" : t ? "Continuar" : "Iniciar";
+  const acao = estado.relogio.desde ? "Pausar" : t ? "Continuar" : "Iniciar";
+  const iniciar = $("#btn-iniciar");
+  if (iniciar.getAttribute("aria-label") !== acao) {
+    iniciar.setAttribute("aria-label", acao);
+    iniciar.title = acao;
+    iniciar.innerHTML = icone(acao === "Pausar" ? "pause" : "play");
+  }
 
   let inicio = 0;
   $$("#menu button").forEach((botao, i) => {
@@ -586,7 +640,7 @@ App.irPara = (i, rolar = true) => {
 
 function tema(valor) {
   document.documentElement.dataset.tema = valor;
-  $("#btn-tema").textContent = valor === "escuro" ? "Tema claro" : "Tema escuro";
+  $("#btn-tema").innerHTML = valor === "escuro" ? icone("sun") + "Tema claro" : icone("moon") + "Tema escuro";
 }
 function apresentar(ligado) {
   estado.apresentacao = ligado;
@@ -606,7 +660,7 @@ function montar() {
     ${b.tipo === "abertura" ? `<h1>${esc(DATA.reuniao.titulo)}</h1>` : `<h2>${esc(b.titulo)}</h2>`}
     ${b.texto ? `<p class="intro">${rico(b.texto)}</p>` : ""}
     ${App.blocos[b.tipo](b)}
-    <details class="privado"><summary>Notas privadas deste bloco</summary>
+    <details class="privado"><summary>${icone("lock")}Nota privada</summary>
       <textarea data-privada="${esc(b.id)}" aria-label="Notas privadas de ${esc(b.titulo)}">${esc(estado.privadas[b.id] || "")}</textarea></details>
   </section>`).join("");
 
@@ -685,11 +739,20 @@ document.addEventListener("keydown", e => {
 });
 
 montar();
+$$("[data-icone]").forEach(el => (el.outerHTML = icone(el.dataset.icone)));
 tema(estado.tema || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"));
 document.body.classList.toggle("apresentacao", estado.apresentacao);
 $("#btn-apresentar").setAttribute("aria-pressed", estado.apresentacao);
 $("#btn-iniciar").onclick = App.alternarRelogio;
 $("#btn-zerar").onclick = App.zerarRelogio;
+$("#mais").addEventListener("click", e => { if (e.target.closest("button")) $("#mais").hidePopover(); });
+/* Na impressão, o contexto e as opções recolhidos aparecem. */
+let abertosNaImpressao = [];
+addEventListener("beforeprint", () => {
+  abertosNaImpressao = $$("details.contexto:not([open])");
+  abertosNaImpressao.forEach(d => (d.open = true));
+});
+addEventListener("afterprint", () => abertosNaImpressao.forEach(d => (d.open = false)));
 $("#btn-anterior").onclick = () => App.irPara(App.atual - 1);
 $("#btn-proximo").onclick = () => App.irPara(App.atual + 1);
 $("#btn-apresentar").onclick = () => apresentar(!estado.apresentacao);

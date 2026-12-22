@@ -19,17 +19,21 @@ __CSS__
     <div class="relogio">
       <output id="tempo">00:00</output>
       <span id="total"></span>
-      <button type="button" id="btn-iniciar" class="botao primario">Iniciar</button>
-      <button type="button" id="btn-zerar" class="botao">Zerar</button>
+      <button type="button" id="btn-iniciar" class="botao icone-so"></button>
     </div>
     <div class="previsto">
       <div class="previsto-texto"><span id="previsto"></span><button type="button" id="btn-ir" class="link" hidden>Ir para este bloco</button></div>
       <div class="barra" role="progressbar" aria-label="Tempo do bloco previsto" aria-valuemin="0" aria-valuemax="100" id="barra"><i></i></div>
     </div>
     <div class="modos">
-      <button type="button" id="btn-apresentar" class="botao" aria-pressed="false" title="Modo apresentação. Atalho: P">Apresentar</button>
-      <button type="button" id="btn-tema" class="botao">Tema</button>
-      <button type="button" id="btn-imprimir" class="botao">PDF</button>
+      <button type="button" id="btn-apresentar" class="botao" aria-pressed="false" title="Modo apresentação. Atalho: P"><span data-icone="presentation"></span>Apresentar</button>
+      <button type="button" id="btn-mais" class="botao icone-so" popovertarget="mais" aria-label="Mais opções" title="Mais opções"><span data-icone="ellipsis"></span></button>
+    </div>
+    <div id="mais" popover>
+      <button type="button" id="btn-zerar"><span data-icone="rotate-ccw"></span>Zerar cronômetro</button>
+      <button type="button" id="btn-tema"></button>
+      <button type="button" id="btn-imprimir"><span data-icone="printer"></span>Imprimir / PDF</button>
+      <p class="atalhos">Atalhos: <kbd>←</kbd> <kbd>→</kbd> mudam de seção, <kbd>P</kbd> apresentação, <kbd>Esc</kbd> fecha.</p>
     </div>
   </header>
 
@@ -38,12 +42,11 @@ __CSS__
 
   <footer class="rodape">
     <div class="passos">
-      <button type="button" id="btn-anterior" class="botao">Anterior</button>
+      <button type="button" id="btn-anterior" class="botao"><span data-icone="chevron-left"></span>Anterior</button>
       <span id="posicao"></span>
-      <button type="button" id="btn-proximo" class="botao primario">Próximo</button>
+      <button type="button" id="btn-proximo" class="botao">Próximo<span data-icone="chevron-right"></span></button>
     </div>
-    <div class="notas-rodape"><p class="atalhos">Atalhos: <kbd>←</kbd> <kbd>→</kbd> mudam de seção, <kbd>P</kbd> apresentação, <kbd>Esc</kbd> fecha o detalhe.</p>
-    <div class="fontes" id="fontes"></div></div>
+    <div class="fontes" id="fontes"></div>
   </footer>
 </div>
 

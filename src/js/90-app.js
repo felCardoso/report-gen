@@ -18,7 +18,7 @@ App.irPara = (i, rolar = true) => {
 
 function tema(valor) {
   document.documentElement.dataset.tema = valor;
-  $("#btn-tema").textContent = valor === "escuro" ? "Tema claro" : "Tema escuro";
+  $("#btn-tema").innerHTML = valor === "escuro" ? icone("sun") + "Tema claro" : icone("moon") + "Tema escuro";
 }
 function apresentar(ligado) {
   estado.apresentacao = ligado;
@@ -38,7 +38,7 @@ function montar() {
     ${b.tipo === "abertura" ? `<h1>${esc(DATA.reuniao.titulo)}</h1>` : `<h2>${esc(b.titulo)}</h2>`}
     ${b.texto ? `<p class="intro">${rico(b.texto)}</p>` : ""}
     ${App.blocos[b.tipo](b)}
-    <details class="privado"><summary>Notas privadas deste bloco</summary>
+    <details class="privado"><summary>${icone("lock")}Nota privada</summary>
       <textarea data-privada="${esc(b.id)}" aria-label="Notas privadas de ${esc(b.titulo)}">${esc(estado.privadas[b.id] || "")}</textarea></details>
   </section>`).join("");
 
@@ -117,11 +117,20 @@ document.addEventListener("keydown", e => {
 });
 
 montar();
+$$("[data-icone]").forEach(el => (el.outerHTML = icone(el.dataset.icone)));
 tema(estado.tema || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"));
 document.body.classList.toggle("apresentacao", estado.apresentacao);
 $("#btn-apresentar").setAttribute("aria-pressed", estado.apresentacao);
 $("#btn-iniciar").onclick = App.alternarRelogio;
 $("#btn-zerar").onclick = App.zerarRelogio;
+$("#mais").addEventListener("click", e => { if (e.target.closest("button")) $("#mais").hidePopover(); });
+/* Na impressão, o contexto e as opções recolhidos aparecem. */
+let abertosNaImpressao = [];
+addEventListener("beforeprint", () => {
+  abertosNaImpressao = $$("details.contexto:not([open])");
+  abertosNaImpressao.forEach(d => (d.open = true));
+});
+addEventListener("afterprint", () => abertosNaImpressao.forEach(d => (d.open = false)));
 $("#btn-anterior").onclick = () => App.irPara(App.atual - 1);
 $("#btn-proximo").onclick = () => App.irPara(App.atual + 1);
 $("#btn-apresentar").onclick = () => apresentar(!estado.apresentacao);

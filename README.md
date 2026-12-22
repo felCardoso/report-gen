@@ -57,6 +57,10 @@ Se a referência não existir, o `build.py` para e mostra o arquivo com o erro.
 | P | Modo apresentação |
 | Esc | Fecha o detalhe ou sai do campo de texto |
 
+O botão "Mais" contém Zerar cronômetro, Tema e Imprimir / PDF.
+
+Ícones: Lucide (`src/js/05-icones.js`). Fontes: Inter e Poppins.
+
 ## Notas e privacidade
 
 - O navegador guarda as notas neste computador. Elas não ficam no arquivo HTML.
